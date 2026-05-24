@@ -1434,6 +1434,298 @@ nav.main-nav.scrolled {
   .cases-header { flex-direction: column; align-items: flex-start; }
   .cases-total { font-size: 64px; }
 }
+
+/* ─── CASES SECTION: MODO CLARO ──────────────────── */
+.cases-section {
+  background: #f0f0eb;
+}
+.cases-section::before {
+  background: linear-gradient(to right, transparent, rgba(0,0,0,0.07), transparent);
+}
+.cases-section .cases-eyebrow-row {
+  color: rgba(0,0,0,0.38);
+}
+.cases-section .cases-eyebrow-row .eyebrow-dot {
+  background: rgba(0,0,0,0.55);
+  box-shadow: none;
+  animation: none;
+}
+.cases-section .cases-eyebrow-row .eyebrow-line {
+  background: rgba(0,0,0,0.2);
+}
+.cases-section .cases-h2 { color: #0a0a0a; }
+.cases-section .cases-h2 .hl-stroke-sm {
+  -webkit-text-stroke: 1.5px rgba(0,0,0,0.12);
+}
+.cases-section .cases-desc { color: rgba(0,0,0,0.42); }
+.cases-section .cases-total { color: rgba(0,0,0,0.035); }
+.cases-section .cases-view-all {
+  color: rgba(0,0,0,0.32);
+  border-bottom-color: rgba(0,0,0,0.1);
+}
+.cases-section .cases-view-all:hover {
+  color: #0a0a0a;
+  border-bottom-color: #0a0a0a;
+}
+.cases-section .cases-grid { gap: 3px; }
+.cases-section .case-card {
+  background: #fff;
+  border-color: rgba(0,0,0,0.06);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03), 0 4px 20px rgba(0,0,0,0.04);
+  transition: border-color 0.4s, box-shadow 0.45s, transform 0.4s var(--ease-el);
+}
+.cases-section .case-card:hover {
+  border-color: rgba(204,255,0,0.55);
+  box-shadow: 0 0 0 1px rgba(204,255,0,0.18), 0 16px 48px rgba(0,0,0,0.09);
+  transform: translateY(-2px);
+  z-index: 2;
+}
+.cases-section .case-num { color: rgba(0,0,0,0.22); }
+.cases-section .case-name { color: #0a0a0a; }
+.cases-section .case-tag {
+  color: rgba(0,0,0,0.3);
+  border-color: rgba(0,0,0,0.07);
+}
+.cases-section .case-year-badge { color: rgba(0,0,0,0.2); }
+.cases-section .case-card-bot {
+  border-top-color: rgba(0,0,0,0.05);
+  background: rgba(0,0,0,0.015);
+}
+.cases-section .case-cta { color: rgba(0,0,0,0.22); }
+.cases-section .case-card:hover .case-cta { color: #0a0a0a; }
+.cases-section .case-type-dot { background: rgba(0,0,0,0.1); }
+.cases-section .case-card:hover .case-type-dot {
+  background: #0a0a0a;
+  box-shadow: none;
+}
+/* Overlay no modo claro sobre a área escura do visual */
+.cases-section .case-overlay {
+  background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.35) 55%, transparent 100%);
+}
+
+/* ─── SERVICES / EXPERTISE SECTION ──────────────── */
+.services-section {
+  position: relative;
+  background: var(--bg-deep);
+  padding: 120px 0 110px;
+  overflow: hidden;
+}
+.services-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 8%; right: 8%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(204,255,0,0.1), transparent);
+}
+.srv-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 56px;
+}
+.srv-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(204,255,0,0.65);
+  margin-bottom: 60px;
+}
+.srv-header-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 60px;
+  align-items: flex-end;
+  margin-bottom: 80px;
+}
+.srv-headline {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(56px, 8.5vw, 120px);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  color: #fff;
+}
+.srv-headline-period { color: var(--acid); }
+.srv-headline-count {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(20px, 2.5vw, 34px);
+  font-weight: 400;
+  color: rgba(255,255,255,0.18);
+  letter-spacing: -0.02em;
+  vertical-align: super;
+  margin-left: 8px;
+}
+.srv-header-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 24px;
+  padding-bottom: 10px;
+}
+.srv-header-desc {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: rgba(229,229,229,0.38);
+  max-width: 380px;
+}
+.srv-header-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(229,229,229,0.28);
+  text-decoration: none;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  transition: color 0.3s, border-color 0.3s;
+  width: fit-content;
+}
+.srv-header-cta:hover { color: var(--acid); border-bottom-color: var(--acid); }
+.srv-header-cta .cta-dash {
+  display: inline-block;
+  width: 20px; height: 1px;
+  background: currentColor;
+  position: relative;
+  vertical-align: middle;
+  transition: width 0.3s var(--ease-out);
+}
+.srv-header-cta:hover .cta-dash { width: 36px; }
+/* Accordion list */
+.srv-list { border-top: 1px solid rgba(255,255,255,0.05); }
+.srv-item {
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  transition: background 0.35s;
+}
+.srv-item.srv-open { background: rgba(255,255,255,0.018); }
+.srv-trigger {
+  display: grid;
+  grid-template-columns: 80px 1fr 44px;
+  align-items: center;
+  padding: 30px 0;
+  gap: 24px;
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: none;
+  transition: padding-bottom 0.4s var(--ease-out);
+}
+.srv-item.srv-open .srv-trigger { padding-bottom: 18px; }
+.srv-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.18);
+  transition: color 0.3s;
+  user-select: none;
+}
+.srv-item.srv-open .srv-num { color: rgba(204,255,0,0.65); }
+.srv-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(20px, 2.4vw, 36px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: rgba(255,255,255,0.42);
+  transition: color 0.35s;
+}
+.srv-trigger:hover .srv-name,
+.srv-item.srv-open .srv-name { color: #fff; }
+.srv-toggle {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.4s var(--ease-el);
+  position: relative;
+  color: rgba(255,255,255,0.25);
+}
+.srv-toggle::before,
+.srv-toggle::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+  border-radius: 1px;
+  transition: transform 0.4s var(--ease-el), opacity 0.3s;
+}
+.srv-toggle::before { width: 10px; height: 1px; }
+.srv-toggle::after  { width: 1px; height: 10px; }
+.srv-item.srv-open .srv-toggle {
+  border-color: var(--acid);
+  background: var(--acid);
+  color: #000;
+  transform: rotate(45deg);
+}
+/* Expandable body */
+.srv-body {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+}
+.srv-item.srv-open .srv-body {
+  max-height: 320px;
+  opacity: 1;
+}
+.srv-content {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 28px;
+  padding-bottom: 44px;
+  align-items: start;
+}
+.srv-icon-box {
+  width: 48px; height: 48px;
+  border: 1px solid rgba(204,255,0,0.14);
+  background: rgba(204,255,0,0.05);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--acid);
+  font-size: 22px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.srv-desc {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: rgba(229,229,229,0.4);
+  margin-bottom: 20px;
+  max-width: 600px;
+}
+.srv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.srv-chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(204,255,0,0.55);
+  border: 1px solid rgba(204,255,0,0.12);
+  padding: 4px 10px;
+  background: rgba(204,255,0,0.03);
+}
+/* Services Responsive */
+@media (max-width: 1024px) {
+  .srv-inner { padding: 0 32px; }
+  .srv-header-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+@media (max-width: 640px) {
+  .srv-inner { padding: 0 20px; }
+  .srv-trigger { grid-template-columns: 56px 1fr 36px; gap: 12px; }
+  .srv-content { grid-template-columns: 1fr; }
+  .srv-icon-box { display: none; }
+}
 </style>
 </head>
 
@@ -2016,6 +2308,172 @@ nav.main-nav.scrolled {
   </div><!-- /cases-inner -->
 </section>
 
+<!-- ═══ EXPERTISE / SERVICES ════════════════════════ -->
+<section id="services" class="services-section" aria-label="Expertise e Serviços">
+  <div class="srv-inner">
+
+    <!-- Eyebrow -->
+    <div class="srv-eyebrow">
+      <div class="eyebrow-dot" aria-hidden="true"></div>
+      <div class="eyebrow-line" aria-hidden="true"></div>
+      <span><span style="color:rgba(255,255,255,0.15)">03 /</span> O que faço</span>
+    </div>
+
+    <!-- Header: headline + descrição lado a lado -->
+    <div class="srv-header-grid">
+      <div>
+        <h2 class="srv-headline">
+          Expertise<span class="srv-headline-period">.</span><span class="srv-headline-count">(05)</span>
+        </h2>
+      </div>
+      <div class="srv-header-right">
+        <p class="srv-header-desc">
+          Da descoberta ao handoff — entrego UX de ponta a ponta com rigor técnico e foco em resultado de negócio mensurável.
+        </p>
+        <a href="#" class="srv-header-cta" aria-label="Ver currículo completo">
+          Ver currículo completo
+          <span class="cta-dash" aria-hidden="true"></span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Acordeão -->
+    <div class="srv-list" role="list">
+
+      <!-- (001) UX Research -->
+      <div class="srv-item srv-open" role="listitem">
+        <button class="srv-trigger" aria-expanded="true" onclick="toggleSrv(this)">
+          <span class="srv-num">(001)</span>
+          <span class="srv-name">UX Research &amp; Descoberta</span>
+          <span class="srv-toggle" aria-hidden="true"></span>
+        </button>
+        <div class="srv-body">
+          <div class="srv-content">
+            <div class="srv-icon-box" aria-hidden="true">
+              <iconify-icon icon="solar:magnifer-bold-duotone"></iconify-icon>
+            </div>
+            <div>
+              <p class="srv-desc">Mergulho profundo em dados e comportamentos para revelar oportunidades reais de produto. Converto insights em diretrizes que fundamentam decisões de design e negócio com base em evidências — não suposições.</p>
+              <div class="srv-chips">
+                <span class="srv-chip">Entrevistas</span>
+                <span class="srv-chip">Testes de Usabilidade</span>
+                <span class="srv-chip">Análise Heurística</span>
+                <span class="srv-chip">Survey Research</span>
+                <span class="srv-chip">Jobs to Be Done</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- (002) Design de Produto -->
+      <div class="srv-item" role="listitem">
+        <button class="srv-trigger" aria-expanded="false" onclick="toggleSrv(this)">
+          <span class="srv-num">(002)</span>
+          <span class="srv-name">Design de Produto &amp; Interfaces</span>
+          <span class="srv-toggle" aria-hidden="true"></span>
+        </button>
+        <div class="srv-body">
+          <div class="srv-content">
+            <div class="srv-icon-box" aria-hidden="true">
+              <iconify-icon icon="solar:layers-minimalistic-bold-duotone"></iconify-icon>
+            </div>
+            <div>
+              <p class="srv-desc">Criação de interfaces que equilibram estética premium com clareza funcional em cada ponto de contato — do wireframe de baixa fidelidade ao protótipo interativo pronto para engenharia.</p>
+              <div class="srv-chips">
+                <span class="srv-chip">Wireframing</span>
+                <span class="srv-chip">Prototipagem</span>
+                <span class="srv-chip">UI Design</span>
+                <span class="srv-chip">Handoff de Engenharia</span>
+                <span class="srv-chip">Design Review</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- (003) Sistemas de Design -->
+      <div class="srv-item" role="listitem">
+        <button class="srv-trigger" aria-expanded="false" onclick="toggleSrv(this)">
+          <span class="srv-num">(003)</span>
+          <span class="srv-name">Sistemas de Design</span>
+          <span class="srv-toggle" aria-hidden="true"></span>
+        </button>
+        <div class="srv-body">
+          <div class="srv-content">
+            <div class="srv-icon-box" aria-hidden="true">
+              <iconify-icon icon="solar:database-bold-duotone"></iconify-icon>
+            </div>
+            <div>
+              <p class="srv-desc">Construção de bibliotecas de componentes escaláveis que conectam design e desenvolvimento com linguagem visual comum — reduzindo débito técnico e acelerando entregas em múltiplos produtos.</p>
+              <div class="srv-chips">
+                <span class="srv-chip">Design Tokens</span>
+                <span class="srv-chip">Component Library</span>
+                <span class="srv-chip">Documentação</span>
+                <span class="srv-chip">Figma Libraries</span>
+                <span class="srv-chip">Storybook</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- (004) Estratégia de Produto -->
+      <div class="srv-item" role="listitem">
+        <button class="srv-trigger" aria-expanded="false" onclick="toggleSrv(this)">
+          <span class="srv-num">(004)</span>
+          <span class="srv-name">Estratégia de Produto</span>
+          <span class="srv-toggle" aria-hidden="true"></span>
+        </button>
+        <div class="srv-body">
+          <div class="srv-content">
+            <div class="srv-icon-box" aria-hidden="true">
+              <iconify-icon icon="solar:cpu-bold-duotone"></iconify-icon>
+            </div>
+            <div>
+              <p class="srv-desc">Tradução de objetivos de negócio em roadmaps coerentes. Priorização de features baseada em evidências, definição de North Star Metric e alinhamento entre produto, design e tecnologia.</p>
+              <div class="srv-chips">
+                <span class="srv-chip">Roadmapping</span>
+                <span class="srv-chip">OKRs</span>
+                <span class="srv-chip">North Star Metric</span>
+                <span class="srv-chip">Priorização</span>
+                <span class="srv-chip">Workshops</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- (005) Liderança em Design -->
+      <div class="srv-item" role="listitem">
+        <button class="srv-trigger" aria-expanded="false" onclick="toggleSrv(this)">
+          <span class="srv-num">(005)</span>
+          <span class="srv-name">Liderança em Design</span>
+          <span class="srv-toggle" aria-hidden="true"></span>
+        </button>
+        <div class="srv-body">
+          <div class="srv-content">
+            <div class="srv-icon-box" aria-hidden="true">
+              <iconify-icon icon="solar:stars-minimalistic-bold-duotone"></iconify-icon>
+            </div>
+            <div>
+              <p class="srv-desc">Estruturação de times criativos de alta performance com processos, rituais e cultura de design centrada em impacto mensurável. Mentoria de designers do nível júnior ao sênior.</p>
+              <div class="srv-chips">
+                <span class="srv-chip">Gestão de Times</span>
+                <span class="srv-chip">Mentoria</span>
+                <span class="srv-chip">Design Sprints</span>
+                <span class="srv-chip">Critique Sessions</span>
+                <span class="srv-chip">Cultura de Design</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /srv-list -->
+  </div><!-- /srv-inner -->
+</section>
+
 <!-- ═══ SCRIPTS ═══════════════════════════════════════ -->
 <script>
 (function () {
@@ -2224,6 +2682,68 @@ nav.main-nav.scrolled {
     yoyo: true,
   });
 
+})();
+</script>
+
+<!-- Acordeão de Serviços -->
+<script>
+(function () {
+  function toggleSrv(trigger) {
+    const item = trigger.closest('.srv-item');
+    const isOpen = item.classList.contains('srv-open');
+
+    // Fecha todos
+    document.querySelectorAll('.srv-item').forEach(i => {
+      i.classList.remove('srv-open');
+      i.querySelector('.srv-trigger').setAttribute('aria-expanded', 'false');
+    });
+
+    // Abre o clicado (se estava fechado)
+    if (!isOpen) {
+      item.classList.add('srv-open');
+      trigger.setAttribute('aria-expanded', 'true');
+    }
+  }
+
+  // Efeito magnético nos triggers (consistente com o DS)
+  document.querySelectorAll('.srv-trigger').forEach(btn => {
+    btn.addEventListener('mousemove', e => {
+      const r = btn.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width  / 2);
+      const dy = e.clientY - (r.top  + r.height / 2);
+      gsap.to(btn, { x: dx * 0.04, y: dy * 0.04, duration: 0.4, ease: 'power2.out' });
+    });
+    btn.addEventListener('mouseleave', () => {
+      gsap.to(btn, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1, 0.4)' });
+    });
+  });
+
+  // Animação de entrada com ScrollTrigger
+  gsap.from('.srv-item', {
+    opacity: 0,
+    y: 20,
+    stagger: 0.08,
+    duration: 0.7,
+    ease: 'power3.out',
+    scrollTrigger: {
+      trigger: '.srv-list',
+      start: 'top 80%',
+    }
+  });
+
+  gsap.from('.srv-headline', {
+    opacity: 0,
+    y: 40,
+    duration: 1,
+    ease: 'power3.out',
+    scrollTrigger: {
+      trigger: '.services-section',
+      start: 'top 75%',
+    }
+  });
+
+  // Expõe a função globalmente
+  window.toggleSrv = toggleSrv;
 })();
 </script>
 
