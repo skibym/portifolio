@@ -62,7 +62,7 @@ tailwind.config = {
 /* ─── BASE ───────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: auto; }
 
 body {
   font-family: 'Inter', sans-serif;
@@ -781,6 +781,659 @@ nav.main-nav.scrolled {
 ::-webkit-scrollbar-track { background: var(--bg-deep); }
 ::-webkit-scrollbar-thumb { background: #1a1a1a; border-radius: 2px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--acid); }
+
+/* ─── CASES SECTION ─────────────────────────────── */
+.cases-section {
+  position: relative;
+  background: var(--bg-deep);
+  padding: 120px 0 100px;
+  overflow: hidden;
+}
+.cases-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 8%; right: 8%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(204,255,0,0.12), transparent);
+}
+.cases-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 56px;
+}
+
+/* Header */
+.cases-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 56px;
+}
+.cases-eyebrow-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(204,255,0,0.7);
+  margin-bottom: 18px;
+}
+.cases-eyebrow-row .eyebrow-dot {
+  width: 5px; height: 5px;
+  background: var(--acid);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--acid);
+  animation: glowPulse 2s ease-in-out infinite;
+}
+.cases-eyebrow-row .eyebrow-line {
+  width: 28px; height: 1px;
+  background: var(--acid);
+}
+.cases-section-num {
+  color: rgba(255,255,255,0.15);
+  margin-right: 4px;
+}
+.cases-h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(38px, 4.5vw, 60px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  color: #fff;
+  margin-bottom: 14px;
+}
+.cases-h2 .hl-stroke-sm {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255,255,255,0.22);
+}
+.cases-desc {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: rgba(229,229,229,0.4);
+  max-width: 360px;
+}
+.cases-header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+  flex-shrink: 0;
+}
+.cases-total {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 96px;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  color: rgba(255,255,255,0.03);
+  user-select: none;
+}
+.cases-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(229,229,229,0.35);
+  text-decoration: none;
+  transition: color 0.3s;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.cases-view-all:hover { color: var(--acid); border-bottom-color: var(--acid); }
+.cases-view-all .va-arrow {
+  width: 24px; height: 1px;
+  background: currentColor;
+  position: relative;
+  transition: width 0.3s var(--ease-out);
+}
+.cases-view-all:hover .va-arrow { width: 40px; }
+.cases-view-all .va-arrow::after {
+  content: '';
+  position: absolute;
+  right: 0; top: -3px;
+  width: 6px; height: 6px;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
+/* ── Grid ── */
+.cases-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2px;
+}
+
+/* ── Card ── */
+.case-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #080808;
+  border: 1px solid rgba(255,255,255,0.04);
+  overflow: hidden;
+  text-decoration: none;
+  transition: border-color 0.45s, box-shadow 0.45s;
+  cursor: none;
+}
+.case-card:hover {
+  border-color: rgba(204,255,0,0.18);
+  box-shadow: 0 0 0 1px rgba(204,255,0,0.06), 0 24px 60px rgba(0,0,0,0.6);
+  z-index: 2;
+}
+.case-card:nth-child(1) { grid-column: span 7; }
+.case-card:nth-child(2) { grid-column: span 5; }
+.case-card:nth-child(3) { grid-column: span 5; }
+.case-card:nth-child(4) { grid-column: span 7; }
+.case-card:nth-child(5) { grid-column: span 6; }
+.case-card:nth-child(6) { grid-column: span 6; }
+
+/* Card top bar */
+.case-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 28px 28px 16px;
+  z-index: 5;
+  position: relative;
+}
+.case-meta { display: flex; flex-direction: column; gap: 6px; }
+.case-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(204,255,0,0.45);
+}
+.case-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(17px, 1.8vw, 24px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #fff;
+  line-height: 1.1;
+}
+.case-tags-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.case-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(229,229,229,0.25);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 3px 8px;
+}
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: rgba(255,255,255,0.15);
+  flex-shrink: 0;
+}
+
+/* Visual area */
+.case-visual {
+  flex: 1;
+  min-height: 220px;
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+}
+.case-card:nth-child(1) .case-visual,
+.case-card:nth-child(4) .case-visual { min-height: 280px; }
+
+/* Hover overlay */
+.case-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(5,5,5,0.95) 0%, rgba(5,5,5,0.4) 50%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  display: flex;
+  align-items: flex-end;
+  padding: 24px;
+  z-index: 4;
+}
+.case-card:hover .case-overlay { opacity: 1; }
+.case-overlay-text {
+  font-size: 12px;
+  color: rgba(229,229,229,0.65);
+  font-weight: 300;
+  line-height: 1.65;
+  max-width: 340px;
+}
+
+/* Card bottom */
+.case-card-bot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 28px 22px;
+  z-index: 5;
+  position: relative;
+  border-top: 1px solid rgba(255,255,255,0.04);
+}
+.case-cta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(229,229,229,0.2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: color 0.3s;
+}
+.case-card:hover .case-cta { color: var(--acid); }
+.case-cta-line {
+  width: 22px; height: 1px;
+  background: currentColor;
+  position: relative;
+  transition: width 0.35s var(--ease-out);
+}
+.case-cta-line::after {
+  content: '';
+  position: absolute;
+  right: 0; top: -3px;
+  width: 6px; height: 6px;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+.case-card:hover .case-cta-line { width: 40px; }
+.case-type-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  transition: background 0.3s;
+}
+.case-card:hover .case-type-dot { background: var(--acid); box-shadow: 0 0 8px var(--acid); }
+
+/* ── Visual Compositions ── */
+
+/* Case 1: Nexus Bank */
+.vis-nexus {
+  background: linear-gradient(140deg, #03071e 0%, #050505 60%, #07020a 100%);
+}
+.vis-nexus .vn-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,80,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,80,255,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.vis-nexus .vn-chart {
+  position: absolute;
+  bottom: 40px; left: 24px; right: 24px;
+  height: 120px;
+}
+.vis-nexus .vn-glow {
+  position: absolute;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,80,255,0.08) 0%, transparent 70%);
+  bottom: -80px; right: -60px;
+  pointer-events: none;
+}
+.vis-nexus .vn-card {
+  position: absolute;
+  top: 30px; right: 32px;
+  width: 160px;
+  background: rgba(0,30,80,0.5);
+  border: 1px solid rgba(0,100,255,0.2);
+  padding: 16px;
+  backdrop-filter: blur(10px);
+}
+.vis-nexus .vn-card-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 7px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(100,160,255,0.6);
+  margin-bottom: 8px;
+}
+.vis-nexus .vn-card-val {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.03em;
+}
+.vis-nexus .vn-card-change {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--acid);
+  margin-top: 4px;
+}
+.vis-nexus .vn-bar-row {
+  position: absolute;
+  left: 32px; bottom: 30px;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 90px;
+}
+.vn-bar {
+  width: 10px;
+  background: linear-gradient(to top, rgba(0,80,255,0.6), rgba(0,80,255,0.1));
+  border-radius: 2px 2px 0 0;
+  border-top: 1px solid rgba(0,140,255,0.5);
+}
+.vis-nexus .vn-line-svg {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 60px;
+  opacity: 0.5;
+}
+.vis-nexus .vn-accent-dot {
+  position: absolute;
+  top: 32px; left: 28px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--acid);
+  box-shadow: 0 0 12px var(--acid);
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+/* Case 2: Phantom Commerce */
+.vis-phantom {
+  background: linear-gradient(135deg, #0a0212 0%, #050505 70%, #080210 100%);
+}
+.vis-phantom .vp-glow {
+  position: absolute;
+  width: 260px; height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(160,0,255,0.08) 0%, transparent 70%);
+  top: -60px; left: -40px;
+}
+.vis-phantom .vp-grid-items {
+  position: absolute;
+  inset: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.vp-item {
+  background: rgba(80,0,160,0.1);
+  border: 1px solid rgba(140,0,255,0.1);
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  gap: 6px;
+  transition: border-color 0.3s;
+}
+.case-card:hover .vp-item:nth-child(2) { border-color: rgba(140,0,255,0.3); }
+.vp-img {
+  flex: 1;
+  background: linear-gradient(135deg, rgba(140,0,255,0.12), rgba(60,0,120,0.06));
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.vp-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 6px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(200,140,255,0.4);
+}
+.vp-price {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(200,140,255,0.7);
+}
+.vis-phantom .vp-tag {
+  position: absolute;
+  top: 20px; right: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 7px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: rgba(140,0,255,0.15);
+  border: 1px solid rgba(140,0,255,0.25);
+  color: rgba(200,140,255,0.7);
+  padding: 4px 10px;
+}
+
+/* Case 3: Aura Intelligence */
+.vis-aura {
+  background: radial-gradient(ellipse at 30% 50%, #020d0d 0%, #050505 100%);
+}
+.vis-aura .va-nodes { position: absolute; inset: 0; }
+.va-node {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(0,255,200,0.15);
+  border: 1px solid rgba(0,255,200,0.25);
+  animation: glowPulse 3s ease-in-out infinite;
+}
+.vis-aura .va-glow {
+  position: absolute;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,255,160,0.07) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+.vis-aura .va-connect {
+  position: absolute; inset: 0;
+}
+.vis-aura .va-text {
+  position: absolute;
+  bottom: 20px; left: 24px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(0,255,160,0.5);
+}
+
+/* Case 4: Cipher Security */
+.vis-cipher {
+  background: #020202;
+}
+.vis-cipher .vc-lines {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0.4;
+}
+.vc-codeline {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  line-height: 1.8;
+  color: rgba(0,255,80,0.5);
+  white-space: nowrap;
+  padding: 0 24px;
+}
+.vc-codeline .vc-kw { color: rgba(0,255,80,0.9); }
+.vc-codeline .vc-dim { color: rgba(0,255,80,0.2); }
+.vis-cipher .vc-scan {
+  position: absolute;
+  left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(0,255,80,0.5), transparent);
+  animation: scanline 4s linear infinite;
+}
+.vis-cipher .vc-badge {
+  position: absolute;
+  top: 20px; right: 20px;
+  border: 1px solid rgba(0,255,80,0.2);
+  padding: 8px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(0,255,80,0.6);
+  background: rgba(0,20,5,0.5);
+  backdrop-filter: blur(10px);
+}
+.vis-cipher .vc-badge::before {
+  content: '';
+  display: inline-block;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: rgba(0,255,80,0.8);
+  box-shadow: 0 0 8px rgba(0,255,80,0.8);
+  margin-right: 8px;
+  vertical-align: middle;
+  animation: glowPulse 1.5s infinite;
+}
+.vis-cipher .vc-glow {
+  position: absolute;
+  bottom: -40px; left: 50%;
+  transform: translateX(-50%);
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,255,80,0.05) 0%, transparent 70%);
+}
+
+/* Case 5: Orbit DS */
+.vis-orbit {
+  background: linear-gradient(135deg, #050505 0%, #080808 100%);
+}
+.vis-orbit .vo-grid {
+  position: absolute;
+  inset: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 6px;
+}
+.vo-cell {
+  border: 1px solid rgba(255,255,255,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.vo-cell.vo-accent { border-color: rgba(204,255,0,0.15); background: rgba(204,255,0,0.03); }
+.vo-cell.vo-wide { grid-column: span 2; }
+.vo-cell.vo-tall { grid-row: span 2; }
+.vo-cell-inner {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 6px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.15);
+}
+.vo-swatch {
+  width: 100%; height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.vis-orbit .vo-label {
+  position: absolute;
+  bottom: 14px; left: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(204,255,0,0.4);
+}
+
+/* Case 6: Vortex Health */
+.vis-vortex {
+  background: linear-gradient(135deg, #02080a 0%, #050505 60%, #020a06 100%);
+}
+.vis-vortex .vx-glow {
+  position: absolute;
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,220,150,0.06) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+.vis-vortex .vx-wave {
+  position: absolute;
+  left: 0; right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.vis-vortex .vx-metrics {
+  position: absolute;
+  top: 24px; right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+}
+.vx-metric {
+  text-align: right;
+}
+.vx-metric-val {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: rgba(0,220,150,0.85);
+  letter-spacing: -0.03em;
+}
+.vx-metric-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 7px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(0,220,150,0.35);
+}
+.vis-vortex .vx-dot {
+  position: absolute;
+  top: 24px; left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.vx-dot-pulse {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: rgba(0,220,150,0.8);
+  box-shadow: 0 0 10px rgba(0,220,150,0.6);
+  position: relative;
+}
+.vx-dot-pulse::after {
+  content: '';
+  position: absolute; inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,220,150,0.3);
+  animation: glowPulse 2s infinite;
+}
+.vx-dot-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(0,220,150,0.5);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .cases-inner { padding: 0 32px; }
+  .case-card:nth-child(1), .case-card:nth-child(2),
+  .case-card:nth-child(3), .case-card:nth-child(4),
+  .case-card:nth-child(5), .case-card:nth-child(6) { grid-column: span 6; }
+}
+@media (max-width: 640px) {
+  .cases-inner { padding: 0 20px; }
+  .case-card:nth-child(1), .case-card:nth-child(2),
+  .case-card:nth-child(3), .case-card:nth-child(4),
+  .case-card:nth-child(5), .case-card:nth-child(6) { grid-column: span 12; }
+  .cases-header { flex-direction: column; align-items: flex-start; }
+  .cases-total { font-size: 64px; }
+}
 </style>
 </head>
 
@@ -979,21 +1632,411 @@ nav.main-nav.scrolled {
 
 </section>
 
+<!-- ═══ CASES / WORK ═════════════════════════════════ -->
+<section class="cases-section" id="work" aria-label="Cases profissionais">
+  <div class="cases-inner">
+
+    <!-- Header -->
+    <div class="cases-header">
+      <div class="cases-header-left">
+        <div class="cases-eyebrow-row">
+          <div class="eyebrow-dot" aria-hidden="true"></div>
+          <div class="eyebrow-line" aria-hidden="true"></div>
+          <span><span class="cases-section-num">02 /</span> Projetos Selecionados</span>
+        </div>
+        <h2 class="cases-h2">
+          Cases de<br>
+          <span class="hl-stroke-sm">Experiência</span>
+        </h2>
+        <p class="cases-desc">Projetos que definiram processos, escala e impacto real — clique para explorar cada case.</p>
+      </div>
+      <div class="cases-header-right">
+        <div class="cases-total" aria-hidden="true">06</div>
+        <a href="#" class="cases-view-all" aria-label="Ver todos os projetos">
+          Ver todos
+          <span class="va-arrow" aria-hidden="true"></span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Grid -->
+    <div class="cases-grid">
+
+      <!-- ── CASE 1: NEXUS BANK ───────────────────── -->
+      <a href="#" class="case-card" aria-label="Case: Nexus Bank — Plataforma de Banking Digital">
+        <div class="case-card-top">
+          <div class="case-meta">
+            <span class="case-num">01</span>
+            <span class="case-name">Nexus Bank</span>
+            <div class="case-tags-row">
+              <span class="case-tag">Fintech</span>
+              <span class="case-tag">UX Design</span>
+              <span class="case-tag">Design System</span>
+            </div>
+          </div>
+          <span class="case-year-badge">2024</span>
+        </div>
+
+        <div class="case-visual">
+          <div class="vis-nexus">
+            <div class="vn-grid" aria-hidden="true"></div>
+            <div class="vn-glow" aria-hidden="true"></div>
+            <div class="vn-accent-dot" aria-hidden="true"></div>
+            <!-- Float card -->
+            <div class="vn-card" aria-hidden="true">
+              <div class="vn-card-label">Saldo Total</div>
+              <div class="vn-card-val">R$148K</div>
+              <div class="vn-card-change">↑ +12.4% este mês</div>
+            </div>
+            <!-- Bar chart -->
+            <div class="vn-bar-row" aria-hidden="true">
+              <div class="vn-bar" style="height:35%"></div>
+              <div class="vn-bar" style="height:55%"></div>
+              <div class="vn-bar" style="height:42%"></div>
+              <div class="vn-bar" style="height:70%"></div>
+              <div class="vn-bar" style="height:60%"></div>
+              <div class="vn-bar" style="height:85%"></div>
+              <div class="vn-bar" style="height:75%"></div>
+              <div class="vn-bar" style="height:90%"></div>
+              <div class="vn-bar" style="height:68%"></div>
+            </div>
+            <!-- Line SVG -->
+            <svg class="vis-nexus vn-line-svg" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
+              <polyline points="0,50 44,38 88,45 132,20 176,30 220,10 264,18 308,8 352,15 400,5"
+                fill="none" stroke="rgba(0,140,255,0.5)" stroke-width="1.5"/>
+              <polyline points="0,50 44,38 88,45 132,20 176,30 220,10 264,18 308,8 352,15 400,5 400,60 0,60"
+                fill="rgba(0,80,255,0.06)" stroke="none"/>
+            </svg>
+            <!-- Overlay -->
+            <div class="case-overlay">
+              <p class="case-overlay-text">Redesenho completo de plataforma bancária para 2M+ usuários. Do sistema de design ao fluxo de onboarding, reduzindo fricção em 42%.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-card-bot">
+          <span class="case-cta">Explorar Case <span class="case-cta-line" aria-hidden="true"></span></span>
+          <span class="case-type-dot" aria-hidden="true"></span>
+        </div>
+      </a>
+
+      <!-- ── CASE 2: PHANTOM COMMERCE ──────────────── -->
+      <a href="#" class="case-card" aria-label="Case: Phantom Commerce — Plataforma de E-commerce">
+        <div class="case-card-top">
+          <div class="case-meta">
+            <span class="case-num">02</span>
+            <span class="case-name">Phantom Commerce</span>
+            <div class="case-tags-row">
+              <span class="case-tag">E-commerce</span>
+              <span class="case-tag">Product Design</span>
+            </div>
+          </div>
+          <span class="case-year-badge">2023</span>
+        </div>
+
+        <div class="case-visual">
+          <div class="vis-phantom" style="position:absolute;inset:0;">
+            <div class="vp-glow" aria-hidden="true"></div>
+            <div class="vp-tag" aria-hidden="true">Premium Store</div>
+            <div class="vp-grid-items" aria-hidden="true">
+              <div class="vp-item">
+                <div class="vp-img">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="4" y="4" width="16" height="16" rx="1" stroke="rgba(180,100,255,0.4)" stroke-width="1"/>
+                    <path d="M4 10 L20 10" stroke="rgba(180,100,255,0.2)" stroke-width="0.5"/>
+                  </svg>
+                </div>
+                <div class="vp-label">Premium</div>
+                <div class="vp-price">R$299</div>
+              </div>
+              <div class="vp-item">
+                <div class="vp-img">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="8" stroke="rgba(180,100,255,0.5)" stroke-width="1"/>
+                    <circle cx="12" cy="12" r="4" fill="rgba(140,0,255,0.15)"/>
+                  </svg>
+                </div>
+                <div class="vp-label">Exclusive</div>
+                <div class="vp-price">R$599</div>
+              </div>
+              <div class="vp-item">
+                <div class="vp-img">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4 18 L12 6 L20 18 Z" stroke="rgba(180,100,255,0.4)" stroke-width="1" fill="rgba(100,0,200,0.1)"/>
+                  </svg>
+                </div>
+                <div class="vp-label">Select</div>
+                <div class="vp-price">R$189</div>
+              </div>
+              <div class="vp-item">
+                <div class="vp-img" style="background:rgba(140,0,255,0.08);">
+                  <div style="width:16px;height:2px;background:rgba(180,100,255,0.3);border-radius:1px;"></div>
+                </div>
+                <div class="vp-label">New</div>
+                <div class="vp-price">R$449</div>
+              </div>
+              <div class="vp-item">
+                <div class="vp-img">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="6" y="6" width="12" height="12" stroke="rgba(180,100,255,0.3)" stroke-width="1" rx="6"/>
+                  </svg>
+                </div>
+                <div class="vp-label">Classic</div>
+                <div class="vp-price">R$149</div>
+              </div>
+              <div class="vp-item">
+                <div class="vp-img" style="background:linear-gradient(135deg,rgba(140,0,255,0.2),rgba(60,0,120,0.05));"></div>
+                <div class="vp-label">Limited</div>
+                <div class="vp-price">R$899</div>
+              </div>
+            </div>
+            <div class="case-overlay">
+              <p class="case-overlay-text">Plataforma de e-commerce de luxo com experiência unificada — carrinho inteligente e jornada personalizada, reduzindo abandono em 38%.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-card-bot">
+          <span class="case-cta">Explorar Case <span class="case-cta-line" aria-hidden="true"></span></span>
+          <span class="case-type-dot" aria-hidden="true"></span>
+        </div>
+      </a>
+
+      <!-- ── CASE 3: AURA INTELLIGENCE ─────────────── -->
+      <a href="#" class="case-card" aria-label="Case: Aura Intelligence — Dashboard de IA">
+        <div class="case-card-top">
+          <div class="case-meta">
+            <span class="case-num">03</span>
+            <span class="case-name">Aura Intelligence</span>
+            <div class="case-tags-row">
+              <span class="case-tag">AI / SaaS</span>
+              <span class="case-tag">Data Viz</span>
+            </div>
+          </div>
+          <span class="case-year-badge">2024</span>
+        </div>
+
+        <div class="case-visual">
+          <div class="vis-aura" style="position:absolute;inset:0;">
+            <div class="vn-grid" style="background-image:linear-gradient(rgba(0,255,160,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,160,0.03) 1px,transparent 1px);background-size:36px 36px;" aria-hidden="true"></div>
+            <div class="va-glow" aria-hidden="true"></div>
+            <!-- SVG Neural Network -->
+            <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <!-- Connections -->
+              <line x1="60" y1="125" x2="160" y2="70" stroke="rgba(0,255,160,0.12)" stroke-width="0.8"/>
+              <line x1="60" y1="125" x2="160" y2="125" stroke="rgba(0,255,160,0.18)" stroke-width="0.8"/>
+              <line x1="60" y1="125" x2="160" y2="180" stroke="rgba(0,255,160,0.12)" stroke-width="0.8"/>
+              <line x1="160" y1="70" x2="260" y2="90" stroke="rgba(0,255,160,0.15)" stroke-width="0.8"/>
+              <line x1="160" y1="70" x2="260" y2="160" stroke="rgba(0,255,160,0.08)" stroke-width="0.8"/>
+              <line x1="160" y1="125" x2="260" y2="90" stroke="rgba(0,255,160,0.18)" stroke-width="0.8"/>
+              <line x1="160" y1="125" x2="260" y2="160" stroke="rgba(0,255,160,0.18)" stroke-width="0.8"/>
+              <line x1="160" y1="180" x2="260" y2="90" stroke="rgba(0,255,160,0.08)" stroke-width="0.8"/>
+              <line x1="160" y1="180" x2="260" y2="160" stroke="rgba(0,255,160,0.15)" stroke-width="0.8"/>
+              <line x1="260" y1="90" x2="350" y2="125" stroke="rgba(0,255,160,0.2)" stroke-width="0.8"/>
+              <line x1="260" y1="160" x2="350" y2="125" stroke="rgba(0,255,160,0.2)" stroke-width="0.8"/>
+              <!-- Nodes -->
+              <circle cx="60" cy="125" r="6" fill="rgba(0,255,160,0.15)" stroke="rgba(0,255,160,0.5)" stroke-width="1"/>
+              <circle cx="160" cy="70" r="5" fill="rgba(0,255,160,0.12)" stroke="rgba(0,255,160,0.4)" stroke-width="1"/>
+              <circle cx="160" cy="125" r="8" fill="rgba(0,255,160,0.2)" stroke="rgba(0,255,160,0.7)" stroke-width="1.2"/>
+              <circle cx="160" cy="180" r="5" fill="rgba(0,255,160,0.12)" stroke="rgba(0,255,160,0.4)" stroke-width="1"/>
+              <circle cx="260" cy="90" r="6" fill="rgba(0,255,160,0.15)" stroke="rgba(0,255,160,0.5)" stroke-width="1"/>
+              <circle cx="260" cy="160" r="6" fill="rgba(0,255,160,0.15)" stroke="rgba(0,255,160,0.5)" stroke-width="1"/>
+              <circle cx="350" cy="125" r="9" fill="rgba(0,255,160,0.25)" stroke="rgba(0,255,160,0.8)" stroke-width="1.5"/>
+            </svg>
+            <div class="va-text" aria-hidden="true">Neural Processing — Active</div>
+            <div class="case-overlay">
+              <p class="case-overlay-text">Dashboard de IA generativa para análise de dados em tempo real. 12 módulos interativos com visualizações adaptativas e relatórios preditivos.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-card-bot">
+          <span class="case-cta">Explorar Case <span class="case-cta-line" aria-hidden="true"></span></span>
+          <span class="case-type-dot" aria-hidden="true"></span>
+        </div>
+      </a>
+
+      <!-- ── CASE 4: CIPHER SECURITY ────────────────── -->
+      <a href="#" class="case-card" aria-label="Case: Cipher Security — Centro de Controle de Segurança">
+        <div class="case-card-top">
+          <div class="case-meta">
+            <span class="case-num">04</span>
+            <span class="case-name">Cipher Security</span>
+            <div class="case-tags-row">
+              <span class="case-tag">Cybersecurity</span>
+              <span class="case-tag">Enterprise UX</span>
+              <span class="case-tag">Dashboard</span>
+            </div>
+          </div>
+          <span class="case-year-badge">2023</span>
+        </div>
+
+        <div class="case-visual">
+          <div class="vis-cipher" style="position:absolute;inset:0;">
+            <div class="vc-scan" aria-hidden="true"></div>
+            <div class="vc-glow" aria-hidden="true"></div>
+            <div class="vc-badge" aria-hidden="true">Sistema Seguro</div>
+            <div class="vc-lines" aria-hidden="true" style="padding-top:70px;">
+              <div class="vc-codeline"><span class="vc-kw">SCAN</span> &nbsp;&nbsp;<span class="vc-dim">192.168.0.0/24 ────────── CLEAR</span></div>
+              <div class="vc-codeline"><span class="vc-kw">THREAT</span> &nbsp;<span class="vc-dim">Level: LOW ─────────── [OK]</span></div>
+              <div class="vc-codeline"><span class="vc-kw">FIREWALL</span> <span class="vc-dim">Rules: 2,847 active ─ UPDATED</span></div>
+              <div class="vc-codeline"><span class="vc-dim">──────────────────────────────────</span></div>
+              <div class="vc-codeline"><span class="vc-kw">AUTH</span> &nbsp;&nbsp;&nbsp;<span class="vc-dim">user@oz.io ──────────── VERIFIED</span></div>
+              <div class="vc-codeline"><span class="vc-kw">ENCRYPT</span> <span class="vc-dim">AES-256 active ──────── SECURE</span></div>
+              <div class="vc-codeline"><span class="vc-dim">Monitoring 48 endpoints ─────────</span></div>
+              <div class="vc-codeline"><span class="vc-kw">ALERT</span> &nbsp;&nbsp;<span class="vc-dim">0 critical ─────────── NOMINAL</span></div>
+              <div class="vc-codeline"><span class="vc-kw">LOG</span> &nbsp;&nbsp;&nbsp;&nbsp;<span class="vc-dim">1,204 events/min ─────────────</span></div>
+            </div>
+            <div class="case-overlay">
+              <p class="case-overlay-text">Centro de controle de segurança digital para enterprise — visualização de ameaças em tempo real, gestão de 48 endpoints e relatórios de conformidade.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-card-bot">
+          <span class="case-cta">Explorar Case <span class="case-cta-line" aria-hidden="true"></span></span>
+          <span class="case-type-dot" aria-hidden="true"></span>
+        </div>
+      </a>
+
+      <!-- ── CASE 5: ORBIT DESIGN SYSTEM ───────────── -->
+      <a href="#" class="case-card" aria-label="Case: Orbit Design System — Sistema de Design Escalável">
+        <div class="case-card-top">
+          <div class="case-meta">
+            <span class="case-num">05</span>
+            <span class="case-name">Orbit DS</span>
+            <div class="case-tags-row">
+              <span class="case-tag">Design System</span>
+              <span class="case-tag">Tokens</span>
+            </div>
+          </div>
+          <span class="case-year-badge">2024</span>
+        </div>
+
+        <div class="case-visual">
+          <div class="vis-orbit" style="position:absolute;inset:0;">
+            <div class="vo-grid" aria-hidden="true">
+              <!-- Row 1 -->
+              <div class="vo-cell vo-wide vo-accent" style="background:rgba(204,255,0,0.05);">
+                <span class="vo-cell-inner" style="color:rgba(204,255,0,0.5);font-size:7px;">Button / Primary</span>
+              </div>
+              <div class="vo-cell">
+                <div class="vo-swatch" style="background:#ccff00;opacity:0.7;"></div>
+              </div>
+              <div class="vo-cell">
+                <div class="vo-swatch" style="background:#ff3300;opacity:0.6;"></div>
+              </div>
+              <!-- Row 2 -->
+              <div class="vo-cell vo-tall" style="border-color:rgba(255,255,255,0.08);">
+                <div style="width:80%;height:60%;border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;">
+                  <span style="font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:rgba(255,255,255,0.25);">Aa</span>
+                </div>
+              </div>
+              <div class="vo-cell vo-wide">
+                <span class="vo-cell-inner">Input / Text</span>
+              </div>
+              <div class="vo-cell">
+                <div class="vo-swatch" style="background:#050505;border:1px solid rgba(255,255,255,0.1);"></div>
+              </div>
+              <!-- Row 3 -->
+              <div class="vo-cell">
+                <div style="width:20px;height:20px;border-radius:50%;border:1px solid rgba(204,255,0,0.3);background:rgba(204,255,0,0.05);"></div>
+              </div>
+              <div class="vo-cell vo-wide">
+                <span class="vo-cell-inner">Card / Glass</span>
+              </div>
+            </div>
+            <div class="vo-label" aria-hidden="true">200+ Componentes · 6 Produtos</div>
+            <div class="case-overlay">
+              <p class="case-overlay-text">Sistema de design escalável para ecossistema de 6 produtos. 200+ componentes documentados, tokens semânticos e handoff automatizado para dev.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-card-bot">
+          <span class="case-cta">Explorar Case <span class="case-cta-line" aria-hidden="true"></span></span>
+          <span class="case-type-dot" aria-hidden="true"></span>
+        </div>
+      </a>
+
+      <!-- ── CASE 6: VORTEX HEALTH ──────────────────── -->
+      <a href="#" class="case-card" aria-label="Case: Vortex Health — Aplicativo de Monitoramento de Saúde">
+        <div class="case-card-top">
+          <div class="case-meta">
+            <span class="case-num">06</span>
+            <span class="case-name">Vortex Health</span>
+            <div class="case-tags-row">
+              <span class="case-tag">Health Tech</span>
+              <span class="case-tag">Mobile / Wearable</span>
+            </div>
+          </div>
+          <span class="case-year-badge">2024</span>
+        </div>
+
+        <div class="case-visual">
+          <div class="vis-vortex" style="position:absolute;inset:0;">
+            <div class="vx-glow" aria-hidden="true"></div>
+            <div class="vx-dot" aria-hidden="true">
+              <div class="vx-dot-pulse"></div>
+              <span class="vx-dot-text">Monitoramento Ativo</span>
+            </div>
+            <!-- Metrics top right -->
+            <div class="vx-metrics" aria-hidden="true">
+              <div class="vx-metric">
+                <div class="vx-metric-val">72 bpm</div>
+                <div class="vx-metric-label">Freq. Cardíaca</div>
+              </div>
+              <div class="vx-metric">
+                <div class="vx-metric-val">98%</div>
+                <div class="vx-metric-label">SpO₂</div>
+              </div>
+            </div>
+            <!-- Wave SVG -->
+            <svg class="vx-wave" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0,40 L40,40 L55,40 L65,10 L75,70 L85,20 L95,55 L105,40 L160,40 L175,40 L185,15 L195,65 L205,25 L215,50 L225,40 L280,40 L295,40 L305,12 L315,68 L325,22 L335,52 L345,40 L400,40"
+                fill="none" stroke="rgba(0,220,150,0.7)" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M0,40 L40,40 L55,40 L65,10 L75,70 L85,20 L95,55 L105,40 L160,40 L175,40 L185,15 L195,65 L205,25 L215,50 L225,40 L280,40 L295,40 L305,12 L315,68 L325,22 L335,52 L345,40 L400,40 L400,80 L0,80 Z"
+                fill="rgba(0,220,150,0.04)" stroke="none"/>
+            </svg>
+            <!-- Bottom grid -->
+            <div style="position:absolute;bottom:0;left:0;right:0;height:50%;background-image:linear-gradient(rgba(0,220,150,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,220,150,0.03) 1px,transparent 1px);background-size:40px 20px;" aria-hidden="true"></div>
+            <div class="case-overlay">
+              <p class="case-overlay-text">App de monitoramento de saúde com IA preditiva e integração com wearables. Alertas proativos e relatórios médicos personalizados para 500K+ usuários.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-card-bot">
+          <span class="case-cta">Explorar Case <span class="case-cta-line" aria-hidden="true"></span></span>
+          <span class="case-type-dot" aria-hidden="true"></span>
+        </div>
+      </a>
+
+    </div><!-- /cases-grid -->
+  </div><!-- /cases-inner -->
+</section>
+
 <!-- ═══ SCRIPTS ═══════════════════════════════════════ -->
 <script>
 (function () {
   'use strict';
 
   // ─── Lenis smooth scroll ──────────────────────
-  const lenis = new Lenis({
-    duration: 1.2,
-    easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    smooth: true,
-  });
-  function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
-  requestAnimationFrame(raf);
-
   gsap.registerPlugin(ScrollTrigger);
+
+  const lenis = new Lenis({
+    duration: 0.9,
+    easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    wheelMultiplier: 1.1,
+    touchMultiplier: 1.8,
+    smoothTouch: false,
+    normalizeWheel: true,
+  });
+
+  // Integração correta: GSAP ticker → Lenis (evita duplo RAF / travamentos)
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+  gsap.ticker.lagSmoothing(0);
 
   // ─── Custom cursor ────────────────────────────
   const dot  = document.getElementById('cursorDot');
