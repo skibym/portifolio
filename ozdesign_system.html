@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OZ Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<style>
+/* =============================================
+   OZ DESIGN SYSTEM — CSS CORE
+   Sources: animations-gemini · animations-gemini2 · digital-architect
+   ============================================= */
+
+:root {
+  /* Colors */
+  --bg:          #FFFFFF;
+  --bg-alt:      #F7F7F5;
+  --bg-muted:    #EFEFEC;
+  --text:        #0C0C0E;
+  --text-muted:  #6B7280;
+  --text-light:  #A3A3A3;
+  --border:      #E5E7EB;
+  --border-strong:#D1D5DB;
+  --accent:      #0C0C0E;
+  --white:       #FFFFFF;
+  --glow:        rgba(12,12,14,0.06);
+
+  /* Type */
+  --font:        'Inter', -apple-system, sans-serif;
+  --font-mono:   'JetBrains Mono', monospace;
+
+  /* Space */
+  --space-xs:  0.5rem;
+  --space-sm:  0.75rem;
+  --space-md:  1rem;
+  --space-lg:  1.5rem;
+  --space-xl:  2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
+  --space-5xl: 8rem;
+
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   20px;
+  --radius-full: 9999px;
+  --transition:  0.25s cubic-bezier(0.16,1,0.3,1);
+  --max-width:   1200px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: var(--font); background: var(--bg); color: var(--text);
+       line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* ---- CONTAINER ---- */
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 2rem; }
+
+/* =============================================
+   ANIMATIONS — sourced from animations-gemini
+   ============================================= */
+
+/* animationIn — blur + slide + fade (animations-gemini) */
+@keyframes animationIn {
+  0%   { opacity: 0; transform: translateY(30px); filter: blur(10px); }
+  100% { opacity: 1; transform: translateY(0);    filter: blur(0px);  }
+}
+
+/* shimmer — skewed light beam (animations-gemini) */
+@keyframes shimmer {
+  from { transform: translateX(-100%) skewX(-15deg); }
+  to   { transform: translateX(200%)  skewX(-15deg); }
+}
+
+/* textSlide — clip-path text reveal (animations-gemini) */
+@keyframes textSlide {
+  0%   { transform: translateY(110%); opacity: 0; }
+  100% { transform: translateY(0);    opacity: 1; }
+}
+
+/* marquee — infinite horizontal scroll (animations-gemini / digital-architect) */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* float — gentle vertical float (animations-gemini2) */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+
+/* morph — organic border-radius shape (animations-gemini2) */
+@keyframes morph {
+  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  50%       { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+}
+
+/* pulse-dot — pulsing status indicator */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.8); }
+}
+
+/* bounce-down — scroll indicator */
+@keyframes bounce-down {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(8px); }
+}
+
+/* spin — conic gradient beam (animations-gemini) */
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* draw — SVG stroke draw (animations-gemini2) */
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* orb drift */
+@keyframes orbDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(40px, -30px) scale(1.05); }
+  66%       { transform: translate(-20px, 20px) scale(0.97); }
+}
+
+/* grid pulse */
+@keyframes gridPulse {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 0.7; }
+}
+
+/* =============================================
+   ANIMATION UTILITY CLASSES
+   ============================================= */
+
+/* animate-on-scroll (animations-gemini pattern) */
+.animate-on-scroll { animation-play-state: paused !important; }
+.animate-on-scroll.animate { animation-play-state: running !important; }
+
+/* reveal (digital-architect pattern) */
+.reveal {
+  opacity: 0;
+  transform: translateY(2rem);
+  transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1),
+              transform 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+/* text-reveal — masked clip (digital-architect) */
+.text-reveal-wrapper { overflow: hidden; display: inline-block; vertical-align: bottom; }
+.text-reveal-content {
+  transform: translateY(110%); opacity: 0;
+  transition: transform 1.2s cubic-bezier(0.16,1,0.3,1),
+              opacity 1.2s ease;
+  display: block;
+}
+.reveal-active .text-reveal-content { transform: translateY(0); opacity: 1; }
+
+/* text-clip-anim (animations-gemini) */
+.text-clip-anim span {
+  display: inline-block;
+  animation: textSlide 0.9s cubic-bezier(0.16,1,0.3,1) forwards;
+  opacity: 0;
+}
+
+/* marquee strip */
+.animate-marquee { animation: marquee 40s linear infinite; }
+
+/* Stagger delays (digital-architect) */
+.delay-100 { transition-delay: 0.1s; }
+.delay-200 { transition-delay: 0.2s; }
+.delay-300 { transition-delay: 0.3s; }
+.delay-400 { transition-delay: 0.4s; }
+.delay-500 { transition-delay: 0.5s; }
+.delay-700 { transition-delay: 0.7s; }
+
+/* nav-load (digital-architect) */
+.nav-load { opacity: 0; transform: translateY(-10px); transition: all 0.8s ease-out; }
+.nav-load.loaded { opacity: 1; transform: translateY(0); }
+
+/* parallax */
+.parallax-img, .parallax-element { will-change: transform; }
+
+/* =============================================
+   FLASHLIGHT CARD (animations-gemini)
+   ============================================= */
+.flashlight-card { position: relative; }
+.flashlight-card::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(12,12,14,0.06),
+    transparent 40%
+  );
+  opacity: 0; transition: opacity 0.5s;
+  pointer-events: none; z-index: 2; border-radius: inherit;
+}
+.flashlight-card:hover::before { opacity: 1; }
+
+/* =============================================
+   GLASS PANEL (animations-gemini) — adapted light
+   ============================================= */
+.glass-panel {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* =============================================
+   SECTION DIVIDER (animations-gemini2)
+   ============================================= */
+.section-divider {
+  width: 100%; height: 1px;
+  background: linear-gradient(to right, transparent, var(--border-strong), transparent);
+  margin: 0;
+}
+
+/* =============================================
+   NAVIGATION
+   ============================================= */
+.header {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100; padding: 1.25rem 0;
+  transition: background var(--transition), border-color var(--transition), padding var(--transition);
+}
+.header.scrolled {
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 0;
+}
+.nav { display: flex; align-items: center; justify-content: space-between; }
+.logo {
+  display: flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; background: var(--text);
+  border-radius: var(--radius-sm); color: var(--white);
+  font-weight: 900; font-size: 0.8125rem; letter-spacing: -0.02em;
+  transition: all var(--transition); flex-shrink: 0;
+}
+.logo:hover { transform: scale(1.06); background: #333; }
+.nav-links { display: flex; align-items: center; gap: 2rem; }
+.nav-links a {
+  font-size: 0.875rem; font-weight: 500; color: var(--text-muted);
+  transition: color var(--transition); padding: 0.25rem 0;
+  position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; left: 0; bottom: -2px;
+  width: 0; height: 1px; background: var(--text);
+  transition: width var(--transition);
+}
+.nav-links a:hover { color: var(--text); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  font-size: 0.875rem !important; font-weight: 600 !important;
+  color: var(--text) !important; padding: 0.5rem 1.125rem !important;
+  background: var(--bg-muted); border-radius: var(--radius-full);
+  transition: all var(--transition) !important;
+}
+.nav-cta::after { display: none !important; }
+.nav-cta:hover { background: var(--text) !important; color: var(--white) !important; }
+
+/* =============================================
+   HERO
+   ============================================= */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 9rem 0 5rem; position: relative; overflow: hidden;
+}
+
+/* Animated grid background */
+.hero-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 56px 56px;
+  animation: gridPulse 4s ease-in-out infinite;
+}
+.hero-grid::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 70% at 50% 50%, transparent 30%, var(--bg) 100%);
+}
+
+/* Floating gradient orbs */
+.hero-orb {
+  position: absolute; border-radius: 50%;
+  filter: blur(80px); pointer-events: none; opacity: 0.18;
+}
+.hero-orb-1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, #0C0C0E 0%, transparent 70%);
+  top: -100px; right: -100px;
+  animation: orbDrift 12s ease-in-out infinite;
+}
+.hero-orb-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, #6B7280 0%, transparent 70%);
+  bottom: -80px; left: -80px;
+  animation: orbDrift 16s ease-in-out infinite reverse;
+}
+
+.hero-inner { position: relative; z-index: 1; }
+
+/* Pill tag */
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.75rem; font-weight: 500; color: var(--text-muted);
+  padding: 0.375rem 0.875rem;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  margin-bottom: 2rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.tag-dot {
+  width: 6px; height: 6px; background: #22C55E;
+  border-radius: 50%; flex-shrink: 0;
+  animation: pulse-dot 2.5s ease-in-out infinite;
+}
+
+/* Headline — outline/transparent text trick */
+.hero-title {
+  font-size: clamp(4rem, 12vw, 10rem);
+  font-weight: 900; line-height: 0.88;
+  letter-spacing: -0.045em;
+  margin-bottom: 2.5rem;
+}
+.title-solid { color: var(--text); display: block; }
+.title-outline {
+  display: block;
+  -webkit-text-stroke: 2px var(--text);
+  color: transparent;
+}
+
+.hero-sub {
+  max-width: 520px;
+  font-size: 1.0625rem; color: var(--text-muted);
+  line-height: 1.75; margin-bottom: 2rem;
+}
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute; bottom: 2rem; left: 50%;
+  transform: translateX(-50%);
+  font-size: 1rem; color: var(--text-muted); z-index: 1;
+  animation: bounce-down 2.5s ease-in-out infinite;
+}
+
+/* Floating image cards in hero */
+.hero-images {
+  position: absolute; right: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 42%; height: 80%;
+  pointer-events: none;
+}
+.hero-img-card {
+  position: absolute;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.14);
+}
+.hero-img-card img { width: 100%; height: 100%; object-fit: cover; }
+.hero-img-card-1 {
+  width: 58%; height: 55%;
+  top: 5%; left: 8%;
+  animation: float 8s ease-in-out infinite;
+}
+.hero-img-card-2 {
+  width: 46%; height: 42%;
+  bottom: 5%; right: 4%;
+  animation: float 10s ease-in-out infinite 1.5s;
+}
+.hero-img-card-3 {
+  width: 38%; height: 30%;
+  top: 38%; left: 52%;
+  animation: float 12s ease-in-out infinite 3s;
+}
+
+/* =============================================
+   MARQUEE STRIP
+   ============================================= */
+.marquee-strip {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-alt);
+  padding: 1rem 0; overflow: hidden;
+  position: relative;
+}
+.marquee-strip::before, .marquee-strip::after {
+  content: ''; position: absolute;
+  top: 0; bottom: 0; width: 80px; z-index: 10;
+  pointer-events: none;
+}
+.marquee-strip::before { left: 0; background: linear-gradient(to right, var(--bg-alt), transparent); }
+.marquee-strip::after  { right: 0; background: linear-gradient(to left, var(--bg-alt), transparent); }
+.marquee-inner { display: flex; white-space: nowrap; }
+.marquee-content {
+  display: flex; gap: 3rem; align-items: center;
+  padding-right: 3rem; flex-shrink: 0;
+  animation: marquee 35s linear infinite;
+}
+.marquee-item {
+  font-size: 0.6875rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.15em;
+  color: var(--text-muted); font-family: var(--font-mono);
+  display: flex; align-items: center; gap: 0.75rem;
+}
+.marquee-dot {
+  width: 3px; height: 3px; background: var(--text-light);
+  border-radius: 50%; flex-shrink: 0;
+}
+
+/* =============================================
+   DS SECTION — base pattern
+   ============================================= */
+.ds-section { padding: var(--space-5xl) 0; }
+.ds-section-alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.ds-section-dark { background: var(--text); }
+
+.ds-label {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--text-muted);
+  font-family: var(--font-mono);
+  margin-bottom: var(--space-sm);
+}
+.ds-label::before {
+  content: ''; width: 16px; height: 1px; background: var(--border-strong);
+}
+
+.ds-title {
+  font-size: clamp(1.875rem, 4vw, 3rem);
+  font-weight: 800; letter-spacing: -0.035em; line-height: 1.1;
+  margin-bottom: var(--space-md);
+}
+.ds-title em { font-style: italic; color: var(--text-muted); font-weight: 300; }
+
+.ds-sub {
+  font-size: 1rem; color: var(--text-muted); line-height: 1.8;
+  max-width: 560px; margin-bottom: var(--space-3xl);
+}
+
+/* section-header from digital-architect2 — mono label above section */
+.section-header-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.18em;
+  margin-bottom: 2rem; padding: 0.75rem 1rem;
+  border: 1px solid var(--border); background: var(--bg-muted);
+  display: inline-block;
+}
+
+/* =============================================
+   BUTTONS
+   ============================================= */
+
+/* btn-primary — shimmer beam (animations-gemini) */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1.5rem; border-radius: var(--radius-full);
+  font-family: var(--font); font-size: 0.9375rem; font-weight: 600;
+  cursor: pointer; border: 1.5px solid transparent;
+  white-space: nowrap; line-height: 1; transition: all var(--transition);
+  position: relative; overflow: hidden; text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--text); color: var(--white);
+  border-color: var(--text);
+}
+.btn-primary:hover {
+  background: #222; transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+}
+/* shimmer layer (animations-gemini) */
+.btn-primary .btn-shimmer {
+  position: absolute; inset: 0; overflow: hidden; border-radius: inherit;
+}
+.btn-primary .btn-shimmer::after {
+  content: '';
+  position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.22), transparent);
+  transform: skewX(-15deg);
+}
+.btn-primary:hover .btn-shimmer::after {
+  animation: shimmer 1.4s ease-in-out;
+}
+
+/* btn-beam — conic spin beam (animations-gemini) */
+.btn-beam {
+  position: relative; display: inline-flex;
+  align-items: center; justify-content: center;
+  padding: 1px; border-radius: var(--radius-full);
+  cursor: pointer;
+}
+.btn-beam::before {
+  content: '';
+  position: absolute; inset: -1px; border-radius: inherit;
+  background: conic-gradient(from 0deg, transparent 0deg 340deg, var(--text) 360deg);
+  animation: spin 2.5s linear infinite; opacity: 0;
+  transition: opacity 0.3s;
+}
+.btn-beam:hover::before { opacity: 1; }
+.btn-beam-inner {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1.75rem; border-radius: inherit;
+  background: var(--bg); border: 1.5px solid var(--border-strong);
+  font-family: var(--font); font-size: 0.9375rem; font-weight: 600;
+  color: var(--text); cursor: pointer; transition: all var(--transition);
+  overflow: hidden;
+}
+.btn-beam:hover .btn-beam-inner {
+  background: var(--bg-muted); transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: transparent; color: var(--text);
+  border-color: var(--border-strong);
+}
+.btn-secondary:hover {
+  border-color: var(--text); transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+}
+
+.btn-ghost {
+  background: transparent; color: var(--text-muted);
+  border-color: transparent; padding: 0.75rem 1rem;
+}
+.btn-ghost:hover { color: var(--text); background: var(--bg-muted); }
+
+.btn-danger {
+  background: #DC2626; color: #fff; border-color: #DC2626;
+}
+.btn-danger:hover { background: #B91C1C; transform: translateY(-1px); }
+
+.btn-sm  { padding: 0.5rem 1rem; font-size: 0.8125rem; }
+.btn-lg  { padding: 1rem 2rem; font-size: 1rem; }
+
+/* icon button */
+.btn-icon {
+  width: 40px; height: 40px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-sm); background: var(--bg-muted);
+  border: 1px solid var(--border); cursor: pointer;
+  transition: all var(--transition); color: var(--text-muted);
+}
+.btn-icon:hover { background: var(--text); color: var(--white); border-color: var(--text); }
+
+/* =============================================
+   INPUTS
+   ============================================= */
+.input-group { display: flex; flex-direction: column; gap: 0.375rem; }
+.input-label {
+  font-size: 0.8125rem; font-weight: 600; color: var(--text);
+  letter-spacing: -0.01em;
+}
+.input-field {
+  width: 100%; padding: 0.75rem 1rem;
+  font-family: var(--font); font-size: 0.9375rem; color: var(--text);
+  background: var(--bg); border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm); outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.input-field::placeholder { color: var(--text-light); }
+.input-field:focus {
+  border-color: var(--text);
+  box-shadow: 0 0 0 3px rgba(12,12,14,0.08);
+}
+.input-field:disabled { background: var(--bg-muted); color: var(--text-muted); cursor: not-allowed; }
+.input-field.error { border-color: #DC2626; }
+.input-field.error:focus { box-shadow: 0 0 0 3px rgba(220,38,38,0.1); }
+.input-helper { font-size: 0.75rem; color: var(--text-muted); }
+.input-helper.error-text { color: #DC2626; }
+
+.input-with-icon { position: relative; }
+.input-with-icon .input-field { padding-left: 2.75rem; }
+.input-icon {
+  position: absolute; left: 0.875rem; top: 50%; transform: translateY(-50%);
+  color: var(--text-muted); pointer-events: none;
+  display: flex; align-items: center;
+}
+
+/* =============================================
+   CARDS
+   ============================================= */
+.card {
+  background: var(--bg-alt); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: var(--space-xl);
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+.card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.07);
+  transform: translateY(-2px);
+}
+.card-dark {
+  background: var(--text); color: var(--white);
+  border-color: var(--text);
+}
+.card-dark:hover {
+  box-shadow: 0 12px 48px rgba(0,0,0,0.24);
+  transform: translateY(-2px);
+}
+
+/* card flashlight (animations-gemini) */
+.card-flashlight {
+  position: relative; overflow: hidden;
+}
+.card-flashlight::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: radial-gradient(
+    500px circle at var(--mouse-x, -200px) var(--mouse-y, -200px),
+    rgba(12,12,14,0.05), transparent 40%
+  );
+  opacity: 0; transition: opacity 0.5s;
+  pointer-events: none; z-index: 2; border-radius: inherit;
+}
+.card-flashlight:hover::before { opacity: 1; }
+
+/* =============================================
+   BADGES
+   ============================================= */
+.badge {
+  display: inline-flex; align-items: center; gap: 0.375rem;
+  font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.05em;
+  text-transform: uppercase; padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-full); border: 1px solid;
+}
+.badge-default  { background: var(--bg-muted); color: var(--text-muted); border-color: var(--border); }
+.badge-dark     { background: var(--text); color: var(--white); border-color: var(--text); }
+.badge-success  { background: #DCFCE7; color: #15803D; border-color: #BBF7D0; }
+.badge-warning  { background: #FEF9C3; color: #A16207; border-color: #FDE68A; }
+.badge-danger   { background: #FEE2E2; color: #B91C1C; border-color: #FECACA; }
+.badge-info     { background: #DBEAFE; color: #1D4ED8; border-color: #BFDBFE; }
+
+/* =============================================
+   TOOLTIPS
+   ============================================= */
+.tooltip-wrap { position: relative; display: inline-flex; }
+.tooltip {
+  position: absolute; bottom: calc(100% + 8px); left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: var(--text); color: var(--white);
+  font-size: 0.75rem; font-weight: 500; white-space: nowrap;
+  padding: 0.375rem 0.75rem; border-radius: var(--radius-sm);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 50;
+}
+.tooltip::after {
+  content: ''; position: absolute; top: 100%; left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent; border-top-color: var(--text);
+}
+.tooltip-wrap:hover .tooltip { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* =============================================
+   NAVBAR SPECIMEN
+   ============================================= */
+.navbar-spec {
+  background: rgba(255,255,255,0.92); backdrop-filter: blur(16px);
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  padding: 0.875rem 1.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+}
+
+/* =============================================
+   MODAL
+   ============================================= */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(12,12,14,0.5);
+  backdrop-filter: blur(4px); z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.25s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: var(--space-2xl);
+  max-width: 480px; width: 90%;
+  transform: translateY(20px) scale(0.97);
+  transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
+  box-shadow: 0 24px 80px rgba(0,0,0,0.14);
+}
+.modal-overlay.open .modal { transform: translateY(0) scale(1); }
+.modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: var(--space-lg);
+}
+.modal-title { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+.modal-close {
+  width: 32px; height: 32px; border-radius: var(--radius-full);
+  background: var(--bg-muted); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all var(--transition); color: var(--text-muted);
+}
+.modal-close:hover { background: var(--text); color: var(--white); }
+
+/* =============================================
+   COLOR SWATCHES
+   ============================================= */
+.swatch {
+  border-radius: var(--radius-md); overflow: hidden;
+  border: 1px solid var(--border);
+}
+.swatch-color { height: 80px; }
+.swatch-info {
+  padding: 0.75rem; background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+.swatch-name { font-size: 0.75rem; font-weight: 700; margin-bottom: 0.2rem; }
+.swatch-value { font-size: 0.6875rem; color: var(--text-muted); font-family: var(--font-mono); }
+
+/* =============================================
+   ANIMATION SHOWCASE CARDS
+   ============================================= */
+.anim-card {
+  background: var(--bg-alt); border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: var(--space-xl);
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: var(--space-md); text-align: center;
+  min-height: 180px;
+}
+.anim-demo-box {
+  width: 64px; height: 64px; background: var(--text);
+  border-radius: var(--radius-sm); display: flex; align-items: center;
+  justify-content: center; color: var(--white);
+}
+.anim-label { font-size: 0.75rem; font-weight: 600; font-family: var(--font-mono); color: var(--text-muted); }
+
+/* =============================================
+   ICON SHOWCASE
+   ============================================= */
+.icon-item {
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  padding: var(--space-md); border-radius: var(--radius-md);
+  background: var(--bg-alt); border: 1px solid var(--border);
+  cursor: pointer; transition: all var(--transition);
+}
+.icon-item:hover { background: var(--text); color: var(--white); transform: translateY(-2px); }
+.icon-item:hover .icon-name { color: rgba(255,255,255,0.6); }
+.icon-name { font-size: 0.6rem; font-family: var(--font-mono); color: var(--text-muted); text-align: center; }
+
+/* =============================================
+   TYPOGRAPHY SPECIMENS
+   ============================================= */
+.type-row {
+  display: flex; align-items: baseline; gap: 2rem;
+  padding: 1.25rem 0; border-bottom: 1px solid var(--border);
+}
+.type-meta {
+  min-width: 200px; flex-shrink: 0;
+  font-size: 0.6875rem; font-family: var(--font-mono);
+  color: var(--text-muted); line-height: 1.6;
+}
+.type-meta strong { display: block; color: var(--text); font-weight: 700; margin-bottom: 0.25rem; }
+.type-specimen { flex: 1; }
+
+/* =============================================
+   MORPH ORB (animations-gemini2)
+   ============================================= */
+.morph-orb {
+  width: 120px; height: 120px;
+  background: linear-gradient(135deg, #0C0C0E, #6B7280);
+  animation: morph 8s ease-in-out infinite, float 6s ease-in-out infinite;
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 768px) {
+  .container { padding: 0 1.25rem; }
+  .hero-title { font-size: clamp(3rem, 16vw, 5rem); }
+  .hero-images { display: none; }
+  .nav-links { display: none; }
+  .type-row { flex-direction: column; gap: 0.5rem; }
+  .type-meta { min-width: unset; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<header class="header nav-load" id="header">
+  <nav class="nav container">
+    <a href="#" class="logo" aria-label="OZ">OZ</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#typography">Tipografia</a></li>
+      <li><a href="#colors">Cores</a></li>
+      <li><a href="#components">Componentes</a></li>
+      <li><a href="#icons">Ícones</a></li>
+      <li><a href="#animations" class="nav-cta">Animações</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ============================================================
+     HERO — PRIMEIRA DOBRA
+     ============================================================ -->
+<section class="hero" id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+
+  <!-- Floating image cards -->
+  <div class="hero-images">
+    <div class="hero-img-card hero-img-card-1">
+      <img src="templates/digital-architect.aura.build/assets/c7fa69dd-d7fb-48f2-a866-ef3663_f6b789593f38.webp" alt="">
+    </div>
+    <div class="hero-img-card hero-img-card-2">
+      <img src="templates/digital-architect.aura.build/assets/62cc53b7-3355-4618-b7fa-3283f6_a6d3415bc434.webp" alt="">
+    </div>
+    <div class="hero-img-card hero-img-card-3">
+      <img src="templates/digital-architect.aura.build/assets/4b7d31e6-5b45-47eb-9853-96bbb9_bf1aa5f9d2cf.webp" alt="">
+    </div>
+  </div>
+
+  <div class="hero-inner container">
+    <!-- Pill tag -->
+    <div class="hero-tag animate-on-scroll" style="animation: animationIn 0.8s ease-out 0.1s both;">
+      <span class="tag-dot"></span>
+      v1.0 · OZ Design System
+    </div>
+
+    <!-- Headline -->
+    <h1 class="hero-title">
+      <span class="title-solid animate-on-scroll" style="animation: animationIn 0.9s ease-out 0.2s both;">Design</span>
+      <span class="title-outline animate-on-scroll" style="animation: animationIn 0.9s ease-out 0.35s both;">System</span>
+    </h1>
+
+    <!-- Sub -->
+    <p class="hero-sub animate-on-scroll" style="animation: animationIn 0.8s ease-out 0.5s both;">
+      Tokens de design, componentes, animações e padrões de interação em um único arquivo de referência. Construído sobre o melhor de três sistemas.
+    </p>
+
+    <!-- CTA buttons -->
+    <div class="hero-actions animate-on-scroll" style="animation: animationIn 0.8s ease-out 0.65s both;">
+      <!-- Beam button -->
+      <div class="btn-beam">
+        <span class="btn-beam-inner">
+          Explorar sistema
+          <iconify-icon icon="solar:arrow-right-bold-duotone"></iconify-icon>
+        </span>
+      </div>
+
+      <!-- Primary shimmer -->
+      <a href="#components" class="btn btn-primary">
+        <span class="btn-shimmer"></span>
+        Ver componentes
+      </a>
+
+      <!-- Secondary -->
+      <a href="#colors" class="btn btn-secondary">Paleta de cores</a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">↓</div>
+</section>
+
+<!-- ============================================================
+     MARQUEE STRIP
+     ============================================================ -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <div class="marquee-content">
+      <span class="marquee-item">Tipografia <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Cores & Tokens <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Animações <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Botões <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Cards <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Inputs <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Ícones <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Badges <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Modais <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Tooltips <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Flash Effects <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Glass Panels <span class="marquee-dot"></span></span>
+    </div>
+    <div class="marquee-content" aria-hidden="true">
+      <span class="marquee-item">Tipografia <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Cores & Tokens <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Animações <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Botões <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Cards <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Inputs <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Ícones <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Badges <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Modais <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Tooltips <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Flash Effects <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Glass Panels <span class="marquee-dot"></span></span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     TYPOGRAPHY
+     ============================================================ -->
+<section class="ds-section" id="typography">
+  <div class="container">
+    <div class="reveal">
+      <div class="ds-label">01 — Tipografia</div>
+      <h2 class="ds-title">Escala tipográfica</h2>
+      <p class="ds-sub">Inter como primária (9 pesos), JetBrains Mono para código e labels técnicos. Carregamento via Google Fonts CDN com display=swap.</p>
+    </div>
+
+    <div class="reveal delay-100" style="margin-bottom:3rem;">
+      <div class="section-header-mono">Font Families</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:600px;">
+        <div class="card" style="padding:1.25rem;">
+          <div style="font-size:0.65rem;font-family:var(--font-mono);color:var(--text-muted);margin-bottom:0.5rem;">PRIMARY</div>
+          <div style="font-size:1.375rem;font-weight:600;letter-spacing:-0.02em;">Inter</div>
+          <div style="font-size:0.75rem;color:var(--text-muted);margin-top:0.25rem;">300 · 400 · 500 · 600 · 700 · 800 · 900</div>
+        </div>
+        <div class="card" style="padding:1.25rem;">
+          <div style="font-size:0.65rem;font-family:var(--font-mono);color:var(--text-muted);margin-bottom:0.5rem;">MONOSPACE</div>
+          <div style="font-size:1.375rem;font-weight:600;font-family:var(--font-mono);">JetBrains Mono</div>
+          <div style="font-size:0.75rem;color:var(--text-muted);margin-top:0.25rem;font-family:var(--font-mono);">400 · 500 · 700</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Type scale -->
+    <div class="reveal delay-200">
+      <div class="section-header-mono">Type Scale</div>
+      <div>
+        <div class="type-row">
+          <div class="type-meta">
+            <strong>Display / h1</strong>
+            10rem · 900 · -0.045em · 0.88
+          </div>
+          <div class="type-specimen" style="font-size:clamp(3rem,8vw,6rem);font-weight:900;letter-spacing:-0.045em;line-height:0.88;">Design</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <strong>h2</strong>
+            3rem · 800 · -0.035em · 1.1
+          </div>
+          <div class="type-specimen" style="font-size:clamp(1.875rem,4vw,3rem);font-weight:800;letter-spacing:-0.035em;line-height:1.1;">Sistema Visual</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <strong>h3</strong>
+            1.875rem · 700 · -0.025em · 1.2
+          </div>
+          <div class="type-specimen" style="font-size:1.875rem;font-weight:700;letter-spacing:-0.025em;line-height:1.2;">Componentes de Interface</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <strong>h4</strong>
+            1.375rem · 700 · -0.02em · 1.3
+          </div>
+          <div class="type-specimen" style="font-size:1.375rem;font-weight:700;letter-spacing:-0.02em;line-height:1.3;">Tokens e variáveis</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <strong>h5</strong>
+            1.0625rem · 600 · -0.01em · 1.4
+          </div>
+          <div class="type-specimen" style="font-size:1.0625rem;font-weight:600;letter-spacing:-0.01em;line-height:1.4;">Tipografia e espaçamento</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <strong>h6</strong>
+            0.9375rem · 600 · 0em · 1.5
+          </div>
+          <div class="type-specimen" style="font-size:0.9375rem;font-weight:600;line-height:1.5;">Hierarquia visual no produto</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <strong>body-lg</strong>
+            1.0625rem · 400 · 0 · 1.8
+          </div>
+          <div class="type-specimen" style="font-size:1.0625rem;font-weight:400;line-height:1.8;color:var(--text-muted);">Texto de introdução de seção com leitura confortável para parágrafos longos e descrições detalhadas.</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <strong>body</strong>
+            0.9375rem · 400 · 0 · 1.7
+          </div>
+          <div class="type-specimen" style="font-size:0.9375rem;font-weight:400;line-height:1.7;color:var(--text-muted);">Corpo padrão para a maioria dos textos de interface, cards e descrições de componentes.</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <strong>body-sm</strong>
+            0.8125rem · 400 · 0 · 1.6
+          </div>
+          <div class="type-specimen" style="font-size:0.8125rem;font-weight:400;line-height:1.6;color:var(--text-muted);">Texto secundário, metadados, datas e informações de suporte.</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <strong>caption</strong>
+            0.75rem · 500 · 0 · 1.5
+          </div>
+          <div class="type-specimen" style="font-size:0.75rem;font-weight:500;line-height:1.5;color:var(--text-muted);">Legendas, rótulos de imagem e textos auxiliares.</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <strong>label</strong>
+            0.6875rem · 700 · 0.12em · 1.4<br>uppercase
+          </div>
+          <div class="type-specimen" style="font-size:0.6875rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);">Section Label · Tag · Category</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <strong>mono / code</strong>
+            0.8125rem · 500 · 0.02em · 1.6<br>JetBrains Mono
+          </div>
+          <div class="type-specimen" style="font-size:0.8125rem;font-weight:500;letter-spacing:0.02em;line-height:1.6;font-family:var(--font-mono);color:var(--text-muted);">--color-accent: #0C0C0E; · animation: animationIn 0.8s both;</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Text-reveal animation demo -->
+    <div class="reveal delay-300" style="margin-top:4rem;">
+      <div class="section-header-mono">Text Reveal — .text-reveal-wrapper (digital-architect)</div>
+      <div style="padding:3rem 0;">
+        <h2 style="font-size:clamp(2.5rem,6vw,5rem);font-weight:800;letter-spacing:-0.04em;line-height:1;">
+          <span class="text-reveal-wrapper reveal-active"><span class="text-reveal-content" style="transition-delay:0.1s;">Cada palavra</span></span>
+          <span class="text-reveal-wrapper reveal-active"><span class="text-reveal-content" style="transition-delay:0.3s;color:var(--text-muted);font-weight:300;font-style:italic;"> emerge</span></span>
+        </h2>
+        <h2 style="font-size:clamp(2.5rem,6vw,5rem);font-weight:800;letter-spacing:-0.04em;line-height:1;-webkit-text-stroke:2px var(--text);color:transparent;">
+          <span class="text-reveal-wrapper reveal-active"><span class="text-reveal-content" style="transition-delay:0.5s;">do silêncio</span></span>
+        </h2>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     COLOR SYSTEM
+     ============================================================ -->
+<section class="ds-section ds-section-alt" id="colors">
+  <div class="container">
+    <div class="reveal">
+      <div class="ds-label">02 — Cores</div>
+      <h2 class="ds-title">Sistema de cores</h2>
+      <p class="ds-sub">Paleta monotone com hierarquia semântica clara. Accent primário em preto, feedback com saturação controlada.</p>
+    </div>
+
+    <!-- Primary palette -->
+    <div class="reveal delay-100" style="margin-bottom:2rem;">
+      <div class="section-header-mono">Paleta primária</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:0.75rem;">
+        <div class="swatch">
+          <div class="swatch-color" style="background:#0C0C0E;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">--text</div>
+            <div class="swatch-value">#0C0C0E<br>rgb(12,12,14)<br>hsl(240,8%,5%)</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#FFFFFF;border-bottom:1px solid var(--border);"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">--bg</div>
+            <div class="swatch-value">#FFFFFF<br>rgb(255,255,255)<br>hsl(0,0%,100%)</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#F7F7F5;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">--bg-alt</div>
+            <div class="swatch-value">#F7F7F5<br>rgb(247,247,245)<br>hsl(60,4%,97%)</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#EFEFEC;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">--bg-muted</div>
+            <div class="swatch-value">#EFEFEC<br>rgb(239,239,236)<br>hsl(60,3%,93%)</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#6B7280;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">--text-muted</div>
+            <div class="swatch-value">#6B7280<br>rgb(107,114,128)<br>hsl(220,9%,46%)</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#A3A3A3;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">--text-light</div>
+            <div class="swatch-value">#A3A3A3<br>rgb(163,163,163)<br>hsl(0,0%,64%)</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#E5E7EB;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">--border</div>
+            <div class="swatch-value">#E5E7EB<br>rgb(229,231,235)<br>hsl(220,13%,91%)</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#D1D5DB;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">--border-strong</div>
+            <div class="swatch-value">#D1D5DB<br>rgb(209,213,219)<br>hsl(220,13%,84%)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feedback palette -->
+    <div class="reveal delay-200" style="margin-bottom:2rem;">
+      <div class="section-header-mono">Feedback & Semântico</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:0.75rem;">
+        <div class="swatch">
+          <div class="swatch-color" style="background:#16A34A;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">success</div>
+            <div class="swatch-value">#16A34A · text on white: AA</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#DCFCE7;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">success-bg</div>
+            <div class="swatch-value">#DCFCE7</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#DC2626;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">danger</div>
+            <div class="swatch-value">#DC2626 · text on white: AA</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#FEE2E2;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">danger-bg</div>
+            <div class="swatch-value">#FEE2E2</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#D97706;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">warning</div>
+            <div class="swatch-value">#D97706</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#FEF9C3;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">warning-bg</div>
+            <div class="swatch-value">#FEF9C3</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#1D4ED8;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">info</div>
+            <div class="swatch-value">#1D4ED8 · AA</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#DBEAFE;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">info-bg</div>
+            <div class="swatch-value">#DBEAFE</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Opacity variants -->
+    <div class="reveal delay-300">
+      <div class="section-header-mono">Opacity Variants — --text</div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:0.375rem;" title="100%">
+          <div style="width:48px;height:48px;background:rgba(12,12,14,1);border-radius:8px;"></div>
+          <span style="font-size:0.6rem;font-family:var(--font-mono);color:var(--text-muted);">/100</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:0.375rem;">
+          <div style="width:48px;height:48px;background:rgba(12,12,14,0.8);border-radius:8px;"></div>
+          <span style="font-size:0.6rem;font-family:var(--font-mono);color:var(--text-muted);">/80</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:0.375rem;">
+          <div style="width:48px;height:48px;background:rgba(12,12,14,0.6);border-radius:8px;"></div>
+          <span style="font-size:0.6rem;font-family:var(--font-mono);color:var(--text-muted);">/60</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:0.375rem;">
+          <div style="width:48px;height:48px;background:rgba(12,12,14,0.4);border-radius:8px;"></div>
+          <span style="font-size:0.6rem;font-family:var(--font-mono);color:var(--text-muted);">/40</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:0.375rem;">
+          <div style="width:48px;height:48px;background:rgba(12,12,14,0.2);border-radius:8px;border:1px solid var(--border);"></div>
+          <span style="font-size:0.6rem;font-family:var(--font-mono);color:var(--text-muted);">/20</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:0.375rem;">
+          <div style="width:48px;height:48px;background:rgba(12,12,14,0.08);border-radius:8px;border:1px solid var(--border);"></div>
+          <span style="font-size:0.6rem;font-family:var(--font-mono);color:var(--text-muted);">/8</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:0.375rem;">
+          <div style="width:48px;height:48px;background:rgba(12,12,14,0.04);border-radius:8px;border:1px solid var(--border);"></div>
+          <span style="font-size:0.6rem;font-family:var(--font-mono);color:var(--text-muted);">/4</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     COMPONENTS
+     ============================================================ -->
+<section class="ds-section" id="components">
+  <div class="container">
+    <div class="reveal">
+      <div class="ds-label">03 — Componentes</div>
+      <h2 class="ds-title">UI Components</h2>
+    </div>
+
+    <!-- ---- BUTTONS ---- -->
+    <div class="reveal delay-100" style="margin-bottom:4rem;">
+      <div class="section-header-mono">Botões</div>
+      <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-bottom:2rem;">
+        <!-- Primary shimmer -->
+        <a href="#" class="btn btn-primary">
+          <span class="btn-shimmer"></span>
+          Primary
+        </a>
+        <!-- Beam -->
+        <div class="btn-beam">
+          <span class="btn-beam-inner">
+            Beam Effect
+            <iconify-icon icon="solar:stars-minimalistic-bold-duotone"></iconify-icon>
+          </span>
+        </div>
+        <a href="#" class="btn btn-secondary">Secondary</a>
+        <a href="#" class="btn btn-ghost">Ghost</a>
+        <a href="#" class="btn btn-danger">Danger</a>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-bottom:1.5rem;">
+        <a href="#" class="btn btn-primary btn-sm">
+          <span class="btn-shimmer"></span>
+          Small
+        </a>
+        <a href="#" class="btn btn-primary">
+          <span class="btn-shimmer"></span>
+          Medium
+        </a>
+        <a href="#" class="btn btn-primary btn-lg">
+          <span class="btn-shimmer"></span>
+          Large
+        </a>
+      </div>
+      <div style="display:flex;gap:0.75rem;align-items:center;">
+        <button class="btn-icon">
+          <iconify-icon icon="solar:settings-linear"></iconify-icon>
+        </button>
+        <button class="btn-icon">
+          <iconify-icon icon="solar:heart-linear"></iconify-icon>
+        </button>
+        <button class="btn-icon">
+          <iconify-icon icon="solar:share-linear"></iconify-icon>
+        </button>
+        <button class="btn-icon">
+          <iconify-icon icon="solar:copy-linear"></iconify-icon>
+        </button>
+      </div>
+    </div>
+
+    <!-- ---- INPUTS ---- -->
+    <div class="reveal delay-100" style="margin-bottom:4rem;">
+      <div class="section-header-mono">Inputs & Forms</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:800px;">
+        <div class="input-group">
+          <label class="input-label">Nome completo</label>
+          <input class="input-field" type="text" placeholder="Ozair Novais">
+          <span class="input-helper">Seu nome como aparece no perfil</span>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Email</label>
+          <div class="input-with-icon">
+            <span class="input-icon">
+              <iconify-icon icon="solar:letter-linear"></iconify-icon>
+            </span>
+            <input class="input-field" type="email" placeholder="ozair@ifood.com">
+          </div>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Campo com erro</label>
+          <input class="input-field error" type="text" value="valor inválido">
+          <span class="input-helper error-text">Este campo é obrigatório</span>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Desabilitado</label>
+          <input class="input-field" type="text" placeholder="Não editável" disabled>
+          <span class="input-helper">Campo somente leitura</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---- BADGES ---- -->
+    <div class="reveal delay-100" style="margin-bottom:4rem;">
+      <div class="section-header-mono">Badges & Tags</div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">
+        <span class="badge badge-default">Default</span>
+        <span class="badge badge-dark">
+          <span style="width:5px;height:5px;background:#22C55E;border-radius:50%;animation:pulse-dot 2s infinite;"></span>
+          Ativo
+        </span>
+        <span class="badge badge-success">Aprovado</span>
+        <span class="badge badge-warning">Pendente</span>
+        <span class="badge badge-danger">Cancelado</span>
+        <span class="badge badge-info">Em análise</span>
+      </div>
+    </div>
+
+    <!-- ---- CARDS ---- -->
+    <div class="reveal delay-200" style="margin-bottom:4rem;">
+      <div class="section-header-mono">Cards — com Flashlight Effect (animations-gemini)</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem;">
+
+        <!-- card regular -->
+        <div class="card card-flashlight"
+          onmousemove="const r=this.getBoundingClientRect();this.style.setProperty('--mouse-x',`${event.clientX-r.left}px`);this.style.setProperty('--mouse-y',`${event.clientY-r.top}px`);">
+          <iconify-icon icon="solar:layers-minimalistic-linear" style="font-size:2rem;color:var(--text-muted);margin-bottom:1rem;display:block;"></iconify-icon>
+          <h4 style="font-size:1.0625rem;font-weight:700;margin-bottom:0.5rem;">Card Padrão</h4>
+          <p style="font-size:0.875rem;color:var(--text-muted);line-height:1.65;">Hover para ver o efeito flashlight rastreando a posição do mouse.</p>
+        </div>
+
+        <!-- card dark -->
+        <div class="card card-dark card-flashlight"
+          onmousemove="const r=this.getBoundingClientRect();this.style.setProperty('--mouse-x',`${event.clientX-r.left}px`);this.style.setProperty('--mouse-y',`${event.clientY-r.top}px`);"
+          style="--flashlight-color: rgba(255,255,255,0.06);">
+          <style>.card-dark.card-flashlight::before { background: radial-gradient(500px circle at var(--mouse-x,-200px) var(--mouse-y,-200px),rgba(255,255,255,0.07),transparent 40%); }</style>
+          <iconify-icon icon="solar:cpu-bold-duotone" style="font-size:2rem;color:rgba(255,255,255,0.5);margin-bottom:1rem;display:block;"></iconify-icon>
+          <h4 style="font-size:1.0625rem;font-weight:700;margin-bottom:0.5rem;color:#fff;">Card Escuro</h4>
+          <p style="font-size:0.875rem;color:rgba(255,255,255,0.45);line-height:1.65;">Versão invertida com flashlight em branco.</p>
+        </div>
+
+        <!-- card glass -->
+        <div class="card card-flashlight glass-panel"
+          onmousemove="const r=this.getBoundingClientRect();this.style.setProperty('--mouse-x',`${event.clientX-r.left}px`);this.style.setProperty('--mouse-y',`${event.clientY-r.top}px`);"
+          style="border-color:rgba(255,255,255,0.5);box-shadow:0 4px 24px rgba(0,0,0,0.06);">
+          <iconify-icon icon="solar:shield-star-linear" style="font-size:2rem;color:var(--text-muted);margin-bottom:1rem;display:block;"></iconify-icon>
+          <h4 style="font-size:1.0625rem;font-weight:700;margin-bottom:0.5rem;">Glass Panel</h4>
+          <p style="font-size:0.875rem;color:var(--text-muted);line-height:1.65;">backdrop-filter: blur(20px) — .glass-panel de animations-gemini.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---- NAVBAR SPECIMEN ---- -->
+    <div class="reveal delay-200" style="margin-bottom:4rem;">
+      <div class="section-header-mono">Navbar</div>
+      <div class="navbar-spec">
+        <div style="display:flex;align-items:center;gap:0.5rem;">
+          <div style="width:32px;height:32px;background:var(--text);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:0.75rem;">OZ</div>
+          <span style="font-weight:700;font-size:0.9375rem;letter-spacing:-0.02em;">ozdesign</span>
+        </div>
+        <div style="display:flex;gap:2rem;">
+          <a href="#" style="font-size:0.875rem;font-weight:500;color:var(--text-muted);">Trabalhos</a>
+          <a href="#" style="font-size:0.875rem;font-weight:500;color:var(--text-muted);">Sobre</a>
+          <a href="#" style="font-size:0.875rem;font-weight:500;color:var(--text-muted);">Blog</a>
+        </div>
+        <a href="#" class="btn btn-primary btn-sm">
+          <span class="btn-shimmer"></span>
+          Contato
+        </a>
+      </div>
+    </div>
+
+    <!-- ---- TOOLTIPS ---- -->
+    <div class="reveal delay-200" style="margin-bottom:4rem;">
+      <div class="section-header-mono">Tooltips</div>
+      <div style="display:flex;gap:1.5rem;align-items:center;padding:2rem 0;">
+        <div class="tooltip-wrap">
+          <button class="btn btn-secondary">Hover aqui</button>
+          <div class="tooltip">Tooltip padrão — aparece no topo</div>
+        </div>
+        <div class="tooltip-wrap">
+          <button class="btn-icon">
+            <iconify-icon icon="solar:info-circle-linear"></iconify-icon>
+          </button>
+          <div class="tooltip">Mais informações sobre este item</div>
+        </div>
+        <div class="tooltip-wrap">
+          <span class="badge badge-success" style="cursor:pointer;">Aprovado</span>
+          <div class="tooltip">Status atualizado em 22/05/2026</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---- MODAL ---- -->
+    <div class="reveal delay-300" style="margin-bottom:2rem;">
+      <div class="section-header-mono">Modal</div>
+      <div style="padding:2rem 0;">
+        <button class="btn btn-primary" onclick="document.getElementById('demo-modal').classList.add('open')">
+          <span class="btn-shimmer"></span>
+          Abrir Modal
+        </button>
+      </div>
+      <!-- Static preview -->
+      <div style="position:relative;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;max-width:480px;background:rgba(12,12,14,0.04);padding:3rem;display:flex;align-items:center;justify-content:center;">
+        <div class="modal" style="position:relative;transform:none;box-shadow:0 24px 80px rgba(0,0,0,0.14);">
+          <div class="modal-header">
+            <span class="modal-title">Confirmar ação</span>
+            <button class="modal-close"><iconify-icon icon="solar:close-linear"></iconify-icon></button>
+          </div>
+          <p style="font-size:0.9375rem;color:var(--text-muted);line-height:1.7;margin-bottom:1.5rem;">Esta ação não pode ser desfeita. Você tem certeza que deseja continuar?</p>
+          <div style="display:flex;gap:0.75rem;">
+            <button class="btn btn-danger btn-sm">Confirmar</button>
+            <button class="btn btn-secondary btn-sm">Cancelar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modal overlay (interactive) -->
+<div class="modal-overlay" id="demo-modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">Modal interativo</span>
+      <button class="modal-close" onclick="document.getElementById('demo-modal').classList.remove('open')">
+        <iconify-icon icon="solar:close-linear"></iconify-icon>
+      </button>
+    </div>
+    <p style="font-size:0.9375rem;color:var(--text-muted);line-height:1.7;margin-bottom:1.5rem;">
+      Este modal usa animação de entrada via <code style="font-family:var(--font-mono);font-size:0.8125rem;background:var(--bg-muted);padding:0.125rem 0.375rem;border-radius:4px;">transform + scale</code> com transição cubic-bezier(0.16,1,0.3,1). Clique fora para fechar.
+    </p>
+    <div style="display:flex;gap:0.75rem;">
+      <button class="btn btn-primary btn-sm" onclick="document.getElementById('demo-modal').classList.remove('open')">
+        <span class="btn-shimmer"></span>
+        Entendi
+      </button>
+      <button class="btn btn-secondary btn-sm" onclick="document.getElementById('demo-modal').classList.remove('open')">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     ICONS
+     ============================================================ -->
+<section class="ds-section ds-section-alt" id="icons">
+  <div class="container">
+    <div class="reveal">
+      <div class="ds-label">04 — Ícones</div>
+      <h2 class="ds-title">Biblioteca de ícones</h2>
+      <p class="ds-sub">Solar Icons via Iconify — duotone, linear e bold-duotone. Simple Icons para logos de marca.</p>
+    </div>
+
+    <div class="reveal delay-100" style="margin-bottom:2rem;">
+      <div class="section-header-mono">Solar Icons — UI</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:0.625rem;">
+        <div class="icon-item"><iconify-icon icon="solar:home-linear" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">home</span></div>
+        <div class="icon-item"><iconify-icon icon="solar:settings-linear" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">settings</span></div>
+        <div class="icon-item"><iconify-icon icon="solar:user-linear" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">user</span></div>
+        <div class="icon-item"><iconify-icon icon="solar:heart-linear" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">heart</span></div>
+        <div class="icon-item"><iconify-icon icon="solar:star-linear" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">star</span></div>
+        <div class="icon-item"><iconify-icon icon="solar:search-linear" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">search</span></div>
+        <div class="icon-item"><iconify-icon icon="solar:bell-linear" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">bell</span></div>
+        <div class="icon-item"><iconify-icon icon="solar:letter-linear" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">letter</span></div>
+        <div class="icon-item"><iconify-icon icon="solar:layers-minimalistic-linear" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">layers</span></div>
+        <div class="icon-item"><iconify-icon icon="solar:chart-2-linear" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">chart</span></div>
+        <div class="icon-item"><iconify-icon icon="solar:calendar-linear" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">calendar</span></div>
+        <div class="icon-item"><iconify-icon icon="solar:shield-star-linear" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">shield</span></div>
+        <div class="icon-item"><iconify-icon icon="solar:copy-linear" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">copy</span></div>
+        <div class="icon-item"><iconify-icon icon="solar:share-linear" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">share</span></div>
+        <div class="icon-item"><iconify-icon icon="solar:trash-bin-trash-linear" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">trash</span></div>
+        <div class="icon-item"><iconify-icon icon="solar:pen-new-square-linear" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">edit</span></div>
+        <div class="icon-item"><iconify-icon icon="solar:arrow-right-linear" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">arrow-r</span></div>
+        <div class="icon-item"><iconify-icon icon="solar:arrow-right-up-linear" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">arrow-ru</span></div>
+        <div class="icon-item"><iconify-icon icon="solar:close-linear" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">close</span></div>
+        <div class="icon-item"><iconify-icon icon="solar:check-circle-linear" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">check</span></div>
+        <div class="icon-item"><iconify-icon icon="solar:info-circle-linear" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">info</span></div>
+        <div class="icon-item"><iconify-icon icon="solar:danger-triangle-linear" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">danger</span></div>
+        <div class="icon-item"><iconify-icon icon="solar:cpu-bold-duotone" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">cpu</span></div>
+        <div class="icon-item"><iconify-icon icon="solar:stars-minimalistic-bold-duotone" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">stars</span></div>
+        <div class="icon-item"><iconify-icon icon="solar:atom-linear" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">atom</span></div>
+        <div class="icon-item"><iconify-icon icon="solar:database-bold-duotone" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">database</span></div>
+        <div class="icon-item"><iconify-icon icon="solar:scanner-linear" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">scanner</span></div>
+        <div class="icon-item"><iconify-icon icon="solar:globe-linear" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">globe</span></div>
+        <div class="icon-item"><iconify-icon icon="solar:file-download-linear" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">download</span></div>
+        <div class="icon-item"><iconify-icon icon="solar:record-circle-linear" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">record</span></div>
+      </div>
+    </div>
+
+    <div class="reveal delay-200">
+      <div class="section-header-mono">Simple Icons — Marcas</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:0.625rem;">
+        <div class="icon-item"><iconify-icon icon="simple-icons:figma" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">figma</span></div>
+        <div class="icon-item"><iconify-icon icon="simple-icons:notion" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">notion</span></div>
+        <div class="icon-item"><iconify-icon icon="simple-icons:linear" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">linear</span></div>
+        <div class="icon-item"><iconify-icon icon="simple-icons:github" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">github</span></div>
+        <div class="icon-item"><iconify-icon icon="simple-icons:vercel" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">vercel</span></div>
+        <div class="icon-item"><iconify-icon icon="simple-icons:linkedin" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">linkedin</span></div>
+        <div class="icon-item"><iconify-icon icon="simple-icons:stripe" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">stripe</span></div>
+        <div class="icon-item"><iconify-icon icon="simple-icons:apple" style="font-size:1.5rem;"></iconify-icon><span class="icon-name">apple</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ANIMATIONS LIBRARY
+     ============================================================ -->
+<section class="ds-section" id="animations">
+  <div class="container">
+    <div class="reveal">
+      <div class="ds-label">05 — Animações</div>
+      <h2 class="ds-title">Biblioteca de animações</h2>
+      <p class="ds-sub">Todas as animações usadas no sistema, com sua classe CSS e origem. Hover nos cards para ver os efeitos.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;" class="reveal delay-100">
+
+      <!-- animationIn -->
+      <div class="anim-card" style="cursor:pointer;" onmouseenter="this.querySelector('.demo').style.animation='animationIn 0.8s ease-out both'" onmouseleave="this.querySelector('.demo').style.animation='none'">
+        <div class="anim-demo-box demo" style="animation:animationIn 0.8s ease-out both;">
+          <iconify-icon icon="solar:arrow-down-bold-duotone" style="font-size:1.75rem;"></iconify-icon>
+        </div>
+        <div>
+          <div style="font-weight:700;font-size:0.875rem;margin-bottom:0.25rem;">animationIn</div>
+          <div class="anim-label">animations-gemini</div>
+          <div class="anim-label" style="margin-top:0.25rem;font-size:0.6rem;">blur + translateY + opacity</div>
+        </div>
+      </div>
+
+      <!-- shimmer -->
+      <div class="anim-card">
+        <a href="#" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;">
+          <span class="btn-shimmer"></span>
+          Hover me
+        </a>
+        <div>
+          <div style="font-weight:700;font-size:0.875rem;margin-bottom:0.25rem;">shimmer beam</div>
+          <div class="anim-label">animations-gemini</div>
+          <div class="anim-label" style="margin-top:0.25rem;font-size:0.6rem;">skewX translateX light sweep</div>
+        </div>
+      </div>
+
+      <!-- beam spin -->
+      <div class="anim-card">
+        <div class="btn-beam">
+          <span class="btn-beam-inner" style="font-size:0.875rem;padding:0.625rem 1.25rem;">
+            Hover beam
+            <iconify-icon icon="solar:arrow-right-bold-duotone"></iconify-icon>
+          </span>
+        </div>
+        <div>
+          <div style="font-weight:700;font-size:0.875rem;margin-bottom:0.25rem;">conic spin beam</div>
+          <div class="anim-label">animations-gemini</div>
+          <div class="anim-label" style="margin-top:0.25rem;font-size:0.6rem;">conic-gradient spin 2.5s</div>
+        </div>
+      </div>
+
+      <!-- float -->
+      <div class="anim-card">
+        <div class="anim-demo-box" style="background:var(--bg-muted);border:1px solid var(--border);animation:float 6s ease-in-out infinite;">
+          <iconify-icon icon="solar:stars-minimalistic-bold-duotone" style="font-size:1.75rem;color:var(--text);"></iconify-icon>
+        </div>
+        <div>
+          <div style="font-weight:700;font-size:0.875rem;margin-bottom:0.25rem;">float</div>
+          <div class="anim-label">animations-gemini2</div>
+          <div class="anim-label" style="margin-top:0.25rem;font-size:0.6rem;">translateY 8s ease-in-out infinite</div>
+        </div>
+      </div>
+
+      <!-- morph -->
+      <div class="anim-card">
+        <div class="morph-orb" style="width:72px;height:72px;border-radius:60% 40% 30% 70%/60% 30% 70% 40%;display:flex;align-items:center;justify-content:center;color:#fff;">
+          <iconify-icon icon="solar:atom-linear" style="font-size:1.75rem;"></iconify-icon>
+        </div>
+        <div>
+          <div style="font-weight:700;font-size:0.875rem;margin-bottom:0.25rem;">morph</div>
+          <div class="anim-label">animations-gemini2</div>
+          <div class="anim-label" style="margin-top:0.25rem;font-size:0.6rem;">border-radius morph 8s infinite</div>
+        </div>
+      </div>
+
+      <!-- pulse-dot -->
+      <div class="anim-card">
+        <div style="width:16px;height:16px;background:#22C55E;border-radius:50%;animation:pulse-dot 2.5s ease-in-out infinite;"></div>
+        <div>
+          <div style="font-weight:700;font-size:0.875rem;margin-bottom:0.25rem;">pulse-dot</div>
+          <div class="anim-label">portfolio / gemini</div>
+          <div class="anim-label" style="margin-top:0.25rem;font-size:0.6rem;">opacity + scale 2.5s infinite</div>
+        </div>
+      </div>
+
+      <!-- reveal scroll -->
+      <div class="anim-card">
+        <div style="padding:0.5rem 1rem;border:1px solid var(--border);border-radius:8px;font-size:0.8125rem;font-family:var(--font-mono);background:var(--bg-muted);">
+          .reveal → .reveal.active
+        </div>
+        <div>
+          <div style="font-weight:700;font-size:0.875rem;margin-bottom:0.25rem;">reveal scroll</div>
+          <div class="anim-label">digital-architect</div>
+          <div class="anim-label" style="margin-top:0.25rem;font-size:0.6rem;">IntersectionObserver · opacity + translateY</div>
+        </div>
+      </div>
+
+      <!-- text-reveal -->
+      <div class="anim-card" style="overflow:hidden;">
+        <div style="font-size:1.5rem;font-weight:800;letter-spacing:-0.03em;">
+          <span class="text-reveal-wrapper reveal-active">
+            <span class="text-reveal-content" style="transition-delay:0.2s;">Texto</span>
+          </span>
+          <span class="text-reveal-wrapper reveal-active">
+            <span class="text-reveal-content" style="transition-delay:0.4s;color:var(--text-muted);font-weight:300;"> revela</span>
+          </span>
+        </div>
+        <div>
+          <div style="font-weight:700;font-size:0.875rem;margin-bottom:0.25rem;">text-reveal</div>
+          <div class="anim-label">digital-architect</div>
+          <div class="anim-label" style="margin-top:0.25rem;font-size:0.6rem;">.text-reveal-wrapper clip mask</div>
+        </div>
+      </div>
+
+      <!-- flashlight -->
+      <div class="anim-card card-flashlight" style="cursor:crosshair;"
+        onmousemove="const r=this.getBoundingClientRect();this.style.setProperty('--mouse-x',`${event.clientX-r.left}px`);this.style.setProperty('--mouse-y',`${event.clientY-r.top}px`);">
+        <iconify-icon icon="solar:scanner-linear" style="font-size:2.5rem;color:var(--text-muted);"></iconify-icon>
+        <div>
+          <div style="font-weight:700;font-size:0.875rem;margin-bottom:0.25rem;">flashlight-card</div>
+          <div class="anim-label">animations-gemini</div>
+          <div class="anim-label" style="margin-top:0.25rem;font-size:0.6rem;">radial-gradient · --mouse-x/y CSS vars</div>
+        </div>
+      </div>
+
+      <!-- marquee -->
+      <div class="anim-card" style="overflow:hidden;padding:1.25rem 0;">
+        <div style="width:100%;overflow:hidden;position:relative;">
+          <div style="white-space:nowrap;display:inline-block;animation:marquee 4s linear infinite;font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted);">
+            Marquee · Loop · Infinite · Marquee · Loop · Infinite · Marquee · Loop ·&nbsp;
+          </div>
+        </div>
+        <div style="padding:0 1.25rem;">
+          <div style="font-weight:700;font-size:0.875rem;margin-bottom:0.25rem;">animate-marquee</div>
+          <div class="anim-label">animations-gemini</div>
+          <div class="anim-label" style="margin-top:0.25rem;font-size:0.6rem;">translateX -50% · 40s linear infinite</div>
+        </div>
+      </div>
+
+      <!-- grid pulse -->
+      <div class="anim-card" style="position:relative;overflow:hidden;background:none;padding:0;min-height:160px;">
+        <div style="position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:24px 24px;animation:gridPulse 3s ease-in-out infinite;"></div>
+        <div style="position:relative;z-index:1;padding:1.25rem;text-align:center;width:100%;">
+          <div style="font-weight:700;font-size:0.875rem;margin-bottom:0.25rem;">grid pulse</div>
+          <div class="anim-label">hero background</div>
+          <div class="anim-label" style="margin-top:0.25rem;font-size:0.6rem;">opacity pulse · gridPulse keyframe</div>
+        </div>
+      </div>
+
+      <!-- orbDrift -->
+      <div class="anim-card" style="position:relative;overflow:hidden;">
+        <div style="width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,rgba(12,12,14,0.3) 0%,transparent 70%);filter:blur(16px);animation:orbDrift 6s ease-in-out infinite;"></div>
+        <div>
+          <div style="font-weight:700;font-size:0.875rem;margin-bottom:0.25rem;">orbDrift</div>
+          <div class="anim-label">hero background</div>
+          <div class="anim-label" style="margin-top:0.25rem;font-size:0.6rem;">translate + scale drift 12s infinite</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECOND MARQUEE — animated background section
+     ============================================================ -->
+<div class="marquee-strip" style="background:var(--text);border-color:rgba(255,255,255,0.08);">
+  <style>
+    .marquee-strip-dark::before { background: linear-gradient(to right, var(--text), transparent) !important; }
+    .marquee-strip-dark::after  { background: linear-gradient(to left,  var(--text), transparent) !important; }
+    .marquee-strip-dark .marquee-item  { color: rgba(255,255,255,0.35); }
+    .marquee-strip-dark .marquee-dot   { background: rgba(255,255,255,0.2); }
+  </style>
+  <div class="marquee-inner marquee-strip-dark" style="--bg-alt:var(--text);">
+    <div class="marquee-content" style="animation-direction:reverse;animation-duration:50s;">
+      <span class="marquee-item" style="color:rgba(255,255,255,0.35);">Inter 900 <span class="marquee-dot" style="background:rgba(255,255,255,0.2);"></span></span>
+      <span class="marquee-item" style="color:rgba(255,255,255,0.35);">animationIn <span class="marquee-dot" style="background:rgba(255,255,255,0.2);"></span></span>
+      <span class="marquee-item" style="color:rgba(255,255,255,0.35);">flashlight-card <span class="marquee-dot" style="background:rgba(255,255,255,0.2);"></span></span>
+      <span class="marquee-item" style="color:rgba(255,255,255,0.35);">glass-panel <span class="marquee-dot" style="background:rgba(255,255,255,0.2);"></span></span>
+      <span class="marquee-item" style="color:rgba(255,255,255,0.35);">morph 8s <span class="marquee-dot" style="background:rgba(255,255,255,0.2);"></span></span>
+      <span class="marquee-item" style="color:rgba(255,255,255,0.35);">shimmer beam <span class="marquee-dot" style="background:rgba(255,255,255,0.2);"></span></span>
+      <span class="marquee-item" style="color:rgba(255,255,255,0.35);">text-stroke: 2px <span class="marquee-dot" style="background:rgba(255,255,255,0.2);"></span></span>
+      <span class="marquee-item" style="color:rgba(255,255,255,0.35);">reveal.active <span class="marquee-dot" style="background:rgba(255,255,255,0.2);"></span></span>
+      <span class="marquee-item" style="color:rgba(255,255,255,0.35);">conic-gradient spin <span class="marquee-dot" style="background:rgba(255,255,255,0.2);"></span></span>
+      <span class="marquee-item" style="color:rgba(255,255,255,0.35);">IntersectionObserver <span class="marquee-dot" style="background:rgba(255,255,255,0.2);"></span></span>
+    </div>
+    <div class="marquee-content" aria-hidden="true" style="animation-direction:reverse;animation-duration:50s;">
+      <span class="marquee-item" style="color:rgba(255,255,255,0.35);">Inter 900 <span class="marquee-dot" style="background:rgba(255,255,255,0.2);"></span></span>
+      <span class="marquee-item" style="color:rgba(255,255,255,0.35);">animationIn <span class="marquee-dot" style="background:rgba(255,255,255,0.2);"></span></span>
+      <span class="marquee-item" style="color:rgba(255,255,255,0.35);">flashlight-card <span class="marquee-dot" style="background:rgba(255,255,255,0.2);"></span></span>
+      <span class="marquee-item" style="color:rgba(255,255,255,0.35);">glass-panel <span class="marquee-dot" style="background:rgba(255,255,255,0.2);"></span></span>
+      <span class="marquee-item" style="color:rgba(255,255,255,0.35);">morph 8s <span class="marquee-dot" style="background:rgba(255,255,255,0.2);"></span></span>
+      <span class="marquee-item" style="color:rgba(255,255,255,0.35);">shimmer beam <span class="marquee-dot" style="background:rgba(255,255,255,0.2);"></span></span>
+      <span class="marquee-item" style="color:rgba(255,255,255,0.35);">text-stroke: 2px <span class="marquee-dot" style="background:rgba(255,255,255,0.2);"></span></span>
+      <span class="marquee-item" style="color:rgba(255,255,255,0.35);">reveal.active <span class="marquee-dot" style="background:rgba(255,255,255,0.2);"></span></span>
+      <span class="marquee-item" style="color:rgba(255,255,255,0.35);">conic-gradient spin <span class="marquee-dot" style="background:rgba(255,255,255,0.2);"></span></span>
+      <span class="marquee-item" style="color:rgba(255,255,255,0.35);">IntersectionObserver <span class="marquee-dot" style="background:rgba(255,255,255,0.2);"></span></span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     FOOTER CTA
+     ============================================================ -->
+<section style="background:var(--text);padding:var(--space-5xl) 0 var(--space-4xl);">
+  <div class="container">
+    <div class="reveal" style="max-width:640px;">
+      <div style="font-size:0.65rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.3);font-family:var(--font-mono);margin-bottom:1rem;">OZ Design System · v1.0</div>
+      <h2 style="font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;letter-spacing:-0.04em;color:#fff;line-height:1;margin-bottom:0.5rem;">
+        Design que
+      </h2>
+      <h2 style="font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;letter-spacing:-0.04em;-webkit-text-stroke:2px rgba(255,255,255,0.4);color:transparent;line-height:1;margin-bottom:2rem;">
+        fala por si.
+      </h2>
+      <p style="font-size:1rem;color:rgba(255,255,255,0.4);line-height:1.75;margin-bottom:2rem;">
+        Tokens, componentes e animações prontos para usar. Construído por Ozair Novais — Design Manager.
+      </p>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <a href="mailto:ozair.novais@gmail.com" class="btn btn-primary" style="background:#fff;color:var(--text);border-color:#fff;">
+          <span class="btn-shimmer"></span>
+          ozair.novais@gmail.com
+        </a>
+        <a href="https://linkedin.com/in/ozair-novais" target="_blank" class="btn btn-secondary" style="color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.2);">
+          LinkedIn ↗
+        </a>
+      </div>
+    </div>
+  </div>
+  <div style="overflow:hidden;margin-top:5rem;opacity:0.06;pointer-events:none;user-select:none;text-align:center;">
+    <span style="font-size:clamp(6rem,18vw,14rem);font-weight:900;letter-spacing:-0.05em;white-space:nowrap;color:#fff;line-height:1;">OZ.DESIGN</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+// ---- nav-load (digital-architect) ----
+setTimeout(() => {
+  document.querySelector('.nav-load')?.classList.add('loaded');
+}, 100);
+
+// ---- Sticky header ----
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+// ---- animate-on-scroll (animations-gemini) ----
+(function () {
+  if (!window.__inViewIO) {
+    window.__inViewIO = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate');
+          window.__inViewIO.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+  }
+  document.querySelectorAll('.animate-on-scroll').forEach(el => window.__inViewIO.observe(el));
+})();
+
+// ---- reveal (digital-architect) ----
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('active');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ---- text-reveal trigger on scroll (digital-architect) ----
+const textRevealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('reveal-active');
+      textRevealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll('h1, h2').forEach(el => {
+  if (el.querySelector('.text-reveal-content')) textRevealObserver.observe(el);
+});
+
+// ---- parallax (digital-architect) ----
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY;
+  document.querySelectorAll('.parallax-img').forEach(el => {
+    const speed = parseFloat(el.dataset.speed) || 0.05;
+    el.style.transform = `translateY(${scrolled * speed}px)`;
+  });
+  document.querySelectorAll('.parallax-element').forEach(el => {
+    const speed = parseFloat(el.dataset.speed) || 0.05;
+    el.style.transform = `translateY(${scrolled * speed}px)`;
+  });
+}, { passive: true });
+
+// ---- Active nav on scroll ----
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+const secObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === `#${id}` ? 'var(--text)' : '';
+      });
+    }
+  });
+}, { threshold: 0.4 });
+sections.forEach(s => secObserver.observe(s));
+</script>
+</body>
+</html>

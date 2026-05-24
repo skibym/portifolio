@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html class="dark antialiased scroll-smooth" lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>OZ2 Design System - Motion & Premium Aesthetics</title>
+
+    <!-- Google Fonts CDN Fallback & Local Stylesheets from Reference Templates -->
+    <link href="templates/animations-gemini/assets/css2_d532a689d235.css" rel="stylesheet" /> <!-- Inter -->
+    <link href="templates/animations-gemini/assets/css2_8e191ef32247.css" rel="stylesheet" /> <!-- Space Grotesk -->
+    <link href="templates/animations-gemini/assets/css2_86e10c4bcbd4.css" rel="stylesheet" /> <!-- Geist -->
+    <link href="templates/animations-gemini/assets/css2_0fc20595ebff.css" rel="stylesheet" /> <!-- Roboto -->
+    <link href="templates/animations-gemini/assets/css2_23afcbef9bdd.css" rel="stylesheet" /> <!-- Montserrat -->
+    <link href="templates/animations-gemini/assets/css2_82ced711bf49.css" rel="stylesheet" /> <!-- Poppins -->
+    <link href="templates/animations-gemini/assets/css2_fa22aa91016e.css" rel="stylesheet" /> <!-- Playfair Display -->
+    <link href="templates/animations-gemini/assets/css2_2b2d87bc82d8.css" rel="stylesheet" /> <!-- Instrument Serif -->
+    <link href="templates/animations-gemini/assets/css2_4fef849c83da.css" rel="stylesheet" /> <!-- Merriweather -->
+    <link href="templates/animations-gemini/assets/css2_a7b22b336fe1.css" rel="stylesheet" /> <!-- Bricolage Grotesque -->
+    <link href="templates/animations-gemini/assets/css2_0b2072b66163.css" rel="stylesheet" /> <!-- Plus Jakarta Sans -->
+    <link href="templates/animations-gemini/assets/css2_9b8bf743d4a8.css" rel="stylesheet" /> <!-- Manrope -->
+    <link href="templates/animations-gemini/assets/css2_70fd47a02eed.css" rel="stylesheet" /> <!-- Work Sans -->
+    <link href="templates/animations-gemini/assets/css2_b52fc18295f8.css" rel="stylesheet" /> <!-- PT Serif -->
+    <link href="templates/animations-gemini/assets/css2_62759cd015bd.css" rel="stylesheet" /> <!-- Geist Mono -->
+    <link href="templates/animations-gemini/assets/css2_f495c2faa2a6.css" rel="stylesheet" /> <!-- Space Mono -->
+    <link href="templates/animations-gemini/assets/css2_6f16cdd6fd9f.css" rel="stylesheet" /> <!-- Quicksand -->
+    <link href="templates/animations-gemini/assets/css2_94cb6f0c406a.css" rel="stylesheet" /> <!-- Nunito -->
+    
+    <!-- Local assets for Gemini 2 (includes JetBrains Mono & others) -->
+    <link href="templates/animations-gemini2/assets/css2_604c95cc5779.css" rel="stylesheet" />
+
+    <!-- Core Local Tailwind & Iconify Libraries from Templates -->
+    <script src="templates/animations-gemini/assets/resource_3fa48481346f.js"></script>
+    <script src="templates/animations-gemini/assets/iconify-icon_e19829e7f0e8.js"></script>
+
+    <!-- Configure Tailwind with Neon and Dark Tokens plus custom 3D utilities -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'Space Mono', 'monospace'],
+                        display: ['Space Grotesk', 'Bricolage Grotesque', 'sans-serif'],
+                        serif: ['Playfair Display', 'Instrument Serif', 'serif'],
+                    },
+                    colors: {
+                        void: '#050505',
+                        obsidian: '#0a0a0a',
+                        acid: '#ccff00',
+                        accent: '#ff3300',
+                        concrete: '#e5e5e5',
+                        panel: '#121212',
+                        border: '#222222',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                        'morph': 'morph 8s ease-in-out infinite',
+                        'radar': 'radar 2s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0) scale(1)' },
+                            '50%': { transform: 'translateY(-15px) scale(1.02)' }
+                        },
+                        morph: {
+                            '0%, 100%': { borderRadius: '60% 40% 30% 70% / 60% 30% 70% 40%' },
+                            '50%': { borderRadius: '30% 60% 70% 40% / 50% 60% 30% 60%' }
+                        }
+                    }
+                }
+            },
+            plugins: [
+                function({ addUtilities }) {
+                    const rotateXUtilities = {};
+                    const rotateYUtilities = {};
+                    const rotateZUtilities = {};
+                    const rotateValues = [0, 5, 10, 15, 20, 30, 45, 75];
+                    rotateValues.forEach((value) => {
+                        rotateXUtilities[`.rotate-x-${value}`] = {
+                            '--tw-rotate-x': `${value}deg`,
+                            transform: `translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0)) rotateX(var(--tw-rotate-x, 0)) rotateY(var(--tw-rotate-y, 0)) rotateZ(var(--tw-rotate-z, 0))`
+                        };
+                        rotateYUtilities[`.rotate-y-${value}`] = {
+                            '--tw-rotate-y': `${value}deg`,
+                            transform: `translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0)) rotateX(var(--tw-rotate-x, 0)) rotateY(var(--tw-rotate-y, 0)) rotateZ(var(--tw-rotate-z, 0))`
+                        };
+                    });
+                    addUtilities({
+                        ...rotateXUtilities,
+                        ...rotateYUtilities,
+                        '.perspective-1000': { perspective: '1000px' },
+                        '.transform-style-preserve-3d': { 'transform-style': 'preserve-3d' },
+                    });
+                }
+            ]
+        };
+    </script>
+
+    <style>
+        /* Base Setup */
+        :root {
+            --bg-deep: #050505;
+            --mouse-x: 50%;
+            --mouse-y: 50%;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-deep);
+            color: #e5e5e5;
+            overflow-x: hidden;
+            scrollbar-width: thin;
+            scrollbar-color: #222 var(--bg-deep);
+        }
+
+        /* Seamless Grid Background & Noise Overlay */
+        .bg-grid {
+            background-size: 50px 50px;
+            background-image:
+                linear-gradient(to right, rgba(204, 255, 0, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(204, 255, 0, 0.02) 1px, transparent 1px);
+        }
+
+        .noise-grain {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0.025;
+            pointer-events: none;
+            z-index: 9999;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Animations Styles */
+        @keyframes animationIn {
+            0% { opacity: 0; transform: translateY(30px); filter: blur(10px); }
+            100% { opacity: 1; transform: translateY(0); filter: blur(0px); }
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes shimmer {
+            from { transform: translateX(-100%) skewX(-15deg); }
+            to { transform: translateX(200%) skewX(-15deg); }
+        }
+
+        @keyframes textSlide {
+            0% { transform: translateY(110%); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes radar {
+            0% { transform: scale(0.5); opacity: 1; }
+            100% { transform: scale(2.2); opacity: 0; }
+        }
+
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+
+        /* Class Reveal Triggers */
+        .animate-on-scroll { animation-play-state: paused; }
+        .animate-on-scroll.animate { animation-play-state: running !important; }
+
+        .text-reveal-wrapper { overflow: hidden; display: inline-block; vertical-align: bottom; }
+        .text-reveal-content {
+            transform: translateY(110%);
+            opacity: 0;
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease;
+            display: block;
+        }
+        .reveal-active .text-reveal-content { transform: translateY(0); opacity: 1; }
+
+        /* Flashlight Effect */
+        .flashlight-card { position: relative; background: rgba(255, 255, 255, 0.015); transition: background 0.3s; }
+        .flashlight-card::before {
+            content: "";
+            position: absolute;
+            inset: 0px;
+            background: radial-gradient(
+                400px circle at var(--mouse-x) var(--mouse-y),
+                rgba(204, 255, 0, 0.08),
+                transparent 45%
+            );
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .flashlight-card:hover::before { opacity: 1; }
+
+        /* Border Gradient Support */
+        [style*="--border-gradient"]::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            padding: 1px;
+            border-radius: var(--border-radius-before, inherit);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            background: var(--border-gradient);
+            pointer-events: none;
+        }
+
+        /* Shimmer Pill Button Border */
+        .shimmer-btn-border {
+            position: relative;
+            background: #000;
+        }
+        .shimmer-btn-border::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background: conic-gradient(from 0deg, transparent 40%, #ccff00 50%, transparent 60%, #ff3300 90%, transparent 100%);
+            border-radius: 9999px;
+            z-index: -1;
+            animation: spin 3s linear infinite;
+        }
+
+        /* Glass Panel */
+        .glass-panel {
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Custom Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #222;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ccff00;
+        }
+    </style>
+</head>
+
+<body class="selection:bg-acid/30 selection:text-white bg-void bg-grid relative min-h-screen">
+    <!-- Overlay Noise -->
+    <div class="noise-grain"></div>
+
+    <!-- Global Definitions of SVGs Patterns (From reference files) -->
+    <svg style="display: none;">
+        <defs>
+            <pattern height="20" id="p-dots" patternunits="userSpaceOnUse" width="20" x="0" y="0">
+                <circle cx="2" cy="2" fill="#333" r="1.5"></circle>
+            </pattern>
+            <pattern height="40" id="p-mesh" patternunits="userSpaceOnUse" width="40" x="0" y="0">
+                <path d="M0 0L40 40M40 0L0 40" stroke="#222" stroke-width="0.75"></path>
+                <circle cx="20" cy="20" fill="#111" r="2" stroke="#333"></circle>
+            </pattern>
+            <pattern height="10" id="p-lines" patternunits="userSpaceOnUse" width="10" x="0" y="0">
+                <path d="M-2,2 l4,-4 M0,10 l10,-10 M8,12 l4,-4" stroke="#222" stroke-width="1.2"></path>
+            </pattern>
+            <pattern height="40" id="p-hex" patternunits="userSpaceOnUse" width="28" x="0" y="0">
+                <path d="M14 0l14 8v16l-14 8L0 24V8z" fill="none" stroke="#222" stroke-width="1"></path>
+            </pattern>
+        </defs>
+    </svg>
+
+    <!-- Global Floating Blobs -->
+    <div class="absolute top-[10%] left-[5%] w-[400px] h-[400px] bg-acid/5 rounded-full blur-[120px] animate-float pointer-events-none -z-10"></div>
+    <div class="absolute bottom-[20%] right-[10%] w-[500px] h-[500px] bg-accent/5 rounded-full blur-[140px] animate-morph pointer-events-none -z-10"></div>
+
+    <!-- Fixed Elegant Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-panel border-b border-white/5 transition-all">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 bg-acid text-black flex items-center justify-center rounded-none font-bold relative overflow-hidden transition-transform group-hover:scale-105">
+                    <span class="z-10">OZ2</span>
+                    <div class="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                </div>
+                <span class="font-display font-medium tracking-wider text-sm uppercase text-white group-hover:text-acid transition-colors">DESIGN_SYSTEM</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-8 text-xs font-mono uppercase tracking-[0.2em] text-neutral-400">
+                <a href="#typography" class="hover:text-acid transition-colors">Tipografia</a>
+                <a href="#colors" class="hover:text-acid transition-colors">Cores</a>
+                <a href="#components" class="hover:text-acid transition-colors">Componentes</a>
+                <a href="#icons" class="hover:text-acid transition-colors">Ícones</a>
+                <a href="#animations" class="hover:text-acid transition-colors">Animações</a>
+            </nav>
+            <button class="shimmer-btn-border p-[1px] rounded-full overflow-hidden group">
+                <span class="relative block px-5 py-2 rounded-full bg-black hover:bg-neutral-900 text-xs font-mono font-bold uppercase tracking-widest text-white transition-colors">
+                    Kit Figma
+                </span>
+            </button>
+        </div>
+    </header>
+
+    <!-- SECTION 1: HERO DEMONSTRATION -->
+    <section class="min-h-screen pt-28 flex flex-col justify-between relative overflow-hidden border-b border-white/5" id="hero">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 my-auto items-center">
+            
+            <!-- Left Text Showcase -->
+            <div class="col-span-12 lg:col-span-7 space-y-8">
+                <div class="inline-flex items-center gap-3 px-3 py-1 border border-acid/20 rounded-none bg-acid/5 animate-pulse">
+                    <span class="w-2 h-2 bg-acid rounded-full"></span>
+                    <span class="text-[10px] font-mono uppercase tracking-[0.3em] text-acid">Aesthetics & Physics V2.0</span>
+                </div>
+                
+                <h1 class="text-6xl md:text-8xl font-display font-bold leading-[0.95] tracking-tighter text-white uppercase text-reveal-wrapper">
+                    <span class="text-reveal-content [animation-delay:0.2s]">Estética</span>
+                    <span class="text-reveal-content text-neutral-600 [animation-delay:0.4s]">Fluida &</span>
+                    <span class="text-reveal-content text-acid [animation-delay:0.6s]">Interativa</span>
+                </h1>
+                
+                <p class="text-neutral-400 text-base md:text-lg max-w-xl leading-relaxed font-light">
+                    O design system definitivo para interfaces premium. Com foco em motion design estrutural, glassmorphism sofisticado, curvas de aceleração física e interatividade baseada em acentos de neon ácido.
+                </p>
+                
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <button class="group relative z-10 flex items-center justify-center overflow-hidden rounded-full p-[1px] leading-none transition-transform hover:scale-105">
+                        <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0_340deg,#ccff00_360deg)]"></span>
+                        <span class="relative flex items-center rounded-full bg-black pt-4 pr-8 pb-4 pl-8 ring-1 ring-white/10">
+                            <span class="absolute inset-0 overflow-hidden rounded-full">
+                                <span class="absolute top-0 left-0 h-full w-full -skew-x-12 bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover:animate-[shimmer_1.5s_infinite] group-hover:opacity-100"></span>
+                            </span>
+                            <span class="relative z-10 text-xs font-mono font-bold uppercase tracking-wider text-white">Explorar Specs</span>
+                            <iconify-icon class="text-lg text-acid ml-3 group-hover:translate-x-1 transition-transform" icon="solar:arrow-right-bold-duotone"></iconify-icon>
+                        </span>
+                    </button>
+                    
+                    <a href="#components" class="px-8 py-4 border border-neutral-800 text-xs font-mono uppercase tracking-widest text-neutral-400 hover:text-white hover:border-neutral-500 transition-all rounded-full flex items-center justify-center">
+                        Documentação
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Showcase Interactive Cards Stack -->
+            <div class="col-span-12 lg:col-span-5 flex justify-center items-center relative perspective-1000 h-[450px]">
+                <!-- Static Image Background Glow and Real-time 3D Card Stack -->
+                <div class="absolute inset-0 bg-[url(https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/53970266-f8db-425c-8883-5535f3e41c4d_1600w.webp)] opacity-10 bg-cover bg-center rounded-none blur-xl"></div>
+                
+                <!-- Rotating Card Stack -->
+                <div class="relative w-[320px] h-[400px] transform-style-preserve-3d transition-transform duration-500" id="hero-card-stack">
+                    
+                    <!-- Card 3 (Back) -->
+                    <div class="absolute inset-0 border border-neutral-800 bg-neutral-900/60 rounded-none p-6 flex flex-col justify-between shadow-2xl transition-all duration-700 translate-z-[-40px] -translate-y-8 scale-90 opacity-40">
+                        <div class="flex justify-between items-center font-mono text-[10px] text-neutral-600">
+                            <span>GRID_MESH_PATTERN</span>
+                            <span>#03</span>
+                        </div>
+                        <div class="h-32 border border-dashed border-neutral-800 flex items-center justify-center">
+                            <iconify-icon class="text-4xl text-neutral-800" icon="solar:database-bold-duotone"></iconify-icon>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="h-3 bg-neutral-800 w-2/3"></div>
+                            <div class="h-2.5 bg-neutral-800 w-full"></div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 (Middle) -->
+                    <div class="absolute inset-0 border border-neutral-700 bg-neutral-950/80 rounded-none p-6 flex flex-col justify-between shadow-2xl transition-all duration-700 translate-z-[-20px] -translate-y-4 scale-95 opacity-70">
+                        <div class="flex justify-between items-center font-mono text-[10px] text-neutral-500">
+                            <span>WAVEFORM_DIVIDER</span>
+                            <span>#02</span>
+                        </div>
+                        <svg class="w-full h-16 text-neutral-800" fill="none" preserveAspectRatio="none" viewBox="0 0 100 20">
+                            <path d="M0 10 Q25 20 50 10 T100 10 L100 20 L0 20 Z" fill="currentColor"></path>
+                        </svg>
+                        <div class="space-y-2">
+                            <div class="h-3 bg-neutral-800 w-1/2"></div>
+                            <div class="h-2.5 bg-neutral-800 w-3/4"></div>
+                        </div>
+                    </div>
+
+                    <!-- Card 1 (Front Interactive Flashlight Card) -->
+                    <div class="absolute inset-0 border border-acid/20 flashlight-card rounded-none p-6 flex flex-col justify-between shadow-[0_20px_50px_rgba(204,255,0,0.05)] transition-all duration-700 hover:border-acid/40 cursor-pointer group" onmousemove="updateFlashlight(event, this)">
+                        <div class="flex justify-between items-center font-mono text-[10px] text-acid">
+                            <span>INTERACTIVE_FLASHLIGHT</span>
+                            <span>#01</span>
+                        </div>
+                        
+                        <div class="relative w-16 h-16 border border-acid/10 bg-acid/5 flex items-center justify-center rounded-none group-hover:scale-105 group-hover:bg-acid/10 transition-all duration-500">
+                            <iconify-icon class="text-3xl text-acid animate-pulse" icon="solar:stars-minimalistic-bold-duotone"></iconify-icon>
+                        </div>
+                        
+                        <div class="space-y-3 z-10">
+                            <h4 class="text-lg font-display font-medium text-white tracking-tight uppercase group-hover:text-acid transition-colors">
+                                Hover & Reveal
+                            </h4>
+                            <p class="text-xs text-neutral-400 font-light leading-relaxed">
+                                Mova o mouse sobre este card para testar o efeito de lanterna gerado por CSS.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Marquee / Social Proof Divider (From slide 5 references) -->
+        <div class="border-t border-b border-white/5 py-8 bg-black/40 backdrop-blur-md overflow-hidden relative">
+            <div class="absolute left-0 top-0 bottom-0 w-24 z-10 bg-gradient-to-r from-void to-transparent pointer-events-none"></div>
+            <div class="absolute right-0 top-0 bottom-0 w-24 z-10 bg-gradient-to-l from-void to-transparent pointer-events-none"></div>
+            <div class="flex overflow-hidden w-full">
+                <div class="flex animate-marquee whitespace-nowrap gap-16 items-center">
+                    <span class="text-neutral-500 font-mono text-xs uppercase tracking-[0.35em] flex items-center gap-3">
+                        <iconify-icon class="text-lg text-acid" icon="solar:record-circle-linear"></iconify-icon> TIPOGRAFIA FLEXÍVEL
+                    </span>
+                    <span class="text-neutral-500 font-mono text-xs uppercase tracking-[0.35em] flex items-center gap-3">
+                        <iconify-icon class="text-lg text-acid" icon="solar:settings-minimalistic-linear"></iconify-icon> COMPONENTES MODULARES
+                    </span>
+                    <span class="text-neutral-500 font-mono text-xs uppercase tracking-[0.35em] flex items-center gap-3">
+                        <iconify-icon class="text-lg text-acid" icon="solar:stars-minimalistic-linear"></iconify-icon> ANIMAÇÃO COM FÍSICA REAL
+                    </span>
+                    <span class="text-neutral-500 font-mono text-xs uppercase tracking-[0.35em] flex items-center gap-3">
+                        <iconify-icon class="text-lg text-acid" icon="solar:cup-star-linear"></iconify-icon> PALETA NEON HIGH-CONTRAST
+                    </span>
+                    <span class="text-neutral-500 font-mono text-xs uppercase tracking-[0.35em] flex items-center gap-3">
+                        <iconify-icon class="text-lg text-acid" icon="solar:record-circle-linear"></iconify-icon> TIPOGRAFIA FLEXÍVEL
+                    </span>
+                    <span class="text-neutral-500 font-mono text-xs uppercase tracking-[0.35em] flex items-center gap-3">
+                        <iconify-icon class="text-lg text-acid" icon="solar:settings-minimalistic-linear"></iconify-icon> COMPONENTES MODULARES
+                    </span>
+                    <span class="text-neutral-500 font-mono text-xs uppercase tracking-[0.35em] flex items-center gap-3">
+                        <iconify-icon class="text-lg text-acid" icon="solar:stars-minimalistic-linear"></iconify-icon> ANIMAÇÃO COM FÍSICA REAL
+                    </span>
+                    <span class="text-neutral-500 font-mono text-xs uppercase tracking-[0.35em] flex items-center gap-3">
+                        <iconify-icon class="text-lg text-acid" icon="solar:cup-star-linear"></iconify-icon> PALETA NEON HIGH-CONTRAST
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: TYPOGRAPHY -->
+    <section class="py-24 max-w-7xl mx-auto px-6 border-b border-white/5 relative" id="typography">
+        <div class="mb-16">
+            <span class="text-xs font-mono text-acid uppercase tracking-[0.25em] block mb-2">01 / Foundation</span>
+            <h2 class="text-4xl font-display font-bold text-white uppercase tracking-tight">Tipografia</h2>
+            <p class="text-neutral-400 font-light mt-2 max-w-xl">
+                O OZ2 suporta uma ampla variedade de pesos e famílias locais focadas em alta legibilidade e impacto técnico.
+            </p>
+        </div>
+
+        <!-- Fonts breakdown -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-16">
+            <div class="border border-neutral-800 bg-neutral-950 p-6 flex flex-col justify-between">
+                <span class="text-[10px] font-mono text-neutral-500 uppercase tracking-widest block mb-4">Display / Headline</span>
+                <p class="text-6xl font-display text-white font-medium mb-4">Aa</p>
+                <div class="font-mono text-xs text-neutral-400">
+                    <span class="block">Space Grotesk</span>
+                    <span class="block text-neutral-600">Bricolage Grotesque</span>
+                </div>
+            </div>
+            
+            <div class="border border-neutral-800 bg-neutral-950 p-6 flex flex-col justify-between">
+                <span class="text-[10px] font-mono text-neutral-500 uppercase tracking-widest block mb-4">Sans-Serif / Body</span>
+                <p class="text-6xl font-sans text-white font-medium mb-4">Bb</p>
+                <div class="font-mono text-xs text-neutral-400">
+                    <span class="block">Inter, Roboto</span>
+                    <span class="block text-neutral-600">Geist, Montserrat</span>
+                </div>
+            </div>
+
+            <div class="border border-neutral-800 bg-neutral-950 p-6 flex flex-col justify-between">
+                <span class="text-[10px] font-mono text-neutral-500 uppercase tracking-widest block mb-4">Monospace / Technical</span>
+                <p class="text-6xl font-mono text-white font-medium mb-4">{}</p>
+                <div class="font-mono text-xs text-neutral-400">
+                    <span class="block">JetBrains Mono</span>
+                    <span class="block text-neutral-600">Geist Mono, Space Mono</span>
+                </div>
+            </div>
+
+            <div class="border border-neutral-800 bg-neutral-950 p-6 flex flex-col justify-between">
+                <span class="text-[10px] font-mono text-neutral-500 uppercase tracking-widest block mb-4">Serif / Editorial</span>
+                <p class="text-6xl font-serif text-white font-light italic mb-4">Cc</p>
+                <div class="font-mono text-xs text-neutral-400">
+                    <span class="block">Playfair Display</span>
+                    <span class="block text-neutral-600">Instrument Serif</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Typography Specimens Grid -->
+        <div class="border border-neutral-800 bg-neutral-950/40">
+            <!-- Row H1 -->
+            <div class="grid grid-cols-12 p-8 border-b border-neutral-800 items-baseline hover:bg-neutral-900/30 transition-colors group">
+                <div class="col-span-12 md:col-span-2 font-mono text-xs text-neutral-500">H1 / Hero Title</div>
+                <div class="col-span-12 md:col-span-8">
+                    <h1 class="text-5xl md:text-7xl font-display font-bold uppercase tracking-tight text-white group-hover:translate-x-2 transition-transform duration-300">
+                        Design Inteligente
+                    </h1>
+                </div>
+                <div class="col-span-12 md:col-span-2 text-left md:text-right font-mono text-xs text-neutral-500">
+                    <div>Space Grotesk</div>
+                    <div>4.5rem / 700 / Lh 1.0</div>
+                </div>
+            </div>
+
+            <!-- Row H2 -->
+            <div class="grid grid-cols-12 p-8 border-b border-neutral-800 items-baseline hover:bg-neutral-900/30 transition-colors group">
+                <div class="col-span-12 md:col-span-2 font-mono text-xs text-neutral-500">H2 / Section Title</div>
+                <div class="col-span-12 md:col-span-8">
+                    <h2 class="text-4xl md:text-5xl font-display font-medium uppercase tracking-tight text-white group-hover:translate-x-2 transition-transform duration-300">
+                        Sessão de Componentes
+                    </h2>
+                </div>
+                <div class="col-span-12 md:col-span-2 text-left md:text-right font-mono text-xs text-neutral-500">
+                    <div>Space Grotesk</div>
+                    <div>3.0rem / 500 / Lh 1.1</div>
+                </div>
+            </div>
+
+            <!-- Row H3 -->
+            <div class="grid grid-cols-12 p-8 border-b border-neutral-800 items-baseline hover:bg-neutral-900/30 transition-colors group">
+                <div class="col-span-12 md:col-span-2 font-mono text-xs text-neutral-500">H3 / Card Header</div>
+                <div class="col-span-12 md:col-span-8">
+                    <h3 class="text-2xl md:text-3xl font-display font-medium text-white group-hover:translate-x-2 transition-transform duration-300">
+                        Visualizador 3D Rotativo
+                    </h3>
+                </div>
+                <div class="col-span-12 md:col-span-2 text-left md:text-right font-mono text-xs text-neutral-500">
+                    <div>Space Grotesk</div>
+                    <div>1.875rem / 500 / Lh 1.2</div>
+                </div>
+            </div>
+
+            <!-- Row Body-lg -->
+            <div class="grid grid-cols-12 p-8 border-b border-neutral-800 items-baseline hover:bg-neutral-900/30 transition-colors">
+                <div class="col-span-12 md:col-span-2 font-mono text-xs text-neutral-500">Body Large</div>
+                <div class="col-span-12 md:col-span-8">
+                    <p class="text-lg md:text-xl font-sans font-light text-neutral-300 leading-relaxed max-w-3xl">
+                        Uma ótima tipografia deve ser flexível. Priorizamos o espaçamento e a legibilidade em detrimento da ornamentação vazia.
+                    </p>
+                </div>
+                <div class="col-span-12 md:col-span-2 text-left md:text-right font-mono text-xs text-neutral-500">
+                    <div>Inter</div>
+                    <div>1.25rem / 300 / Lh 1.6</div>
+                </div>
+            </div>
+
+            <!-- Row Body -->
+            <div class="grid grid-cols-12 p-8 border-b border-neutral-800 items-baseline hover:bg-neutral-900/30 transition-colors">
+                <div class="col-span-12 md:col-span-2 font-mono text-xs text-neutral-500">Body Regular</div>
+                <div class="col-span-12 md:col-span-8">
+                    <p class="text-sm md:text-base font-sans text-neutral-400 leading-relaxed max-w-2xl">
+                        A maior parte do texto corrido utiliza a família Inter. Projetado com line-height generoso e peso balanceado para uma leitura agradável mesmo em telas de baixa densidade de pixels.
+                    </p>
+                </div>
+                <div class="col-span-12 md:col-span-2 text-left md:text-right font-mono text-xs text-neutral-500">
+                    <div>Inter</div>
+                    <div>1.0rem / 400 / Lh 1.625</div>
+                </div>
+            </div>
+
+            <!-- Row Caption & Utility -->
+            <div class="grid grid-cols-12 p-8 items-baseline hover:bg-neutral-900/30 transition-colors">
+                <div class="col-span-12 md:col-span-2 font-mono text-xs text-neutral-500">Caption / Utility</div>
+                <div class="col-span-12 md:col-span-8">
+                    <span class="text-xs font-mono uppercase tracking-[0.2em] text-acid bg-acid/10 border border-acid/20 px-3 py-1">
+                        ESTADO_DE_SISTEMA_OK
+                    </span>
+                    <span class="ml-4 text-xs font-mono text-neutral-500 tracking-wider">VER_2.4.1</span>
+                </div>
+                <div class="col-span-12 md:col-span-2 text-left md:text-right font-mono text-xs text-neutral-500">
+                    <div>JetBrains Mono</div>
+                    <div>0.75rem / 400 / Tracking wide</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: COLOR SYSTEM -->
+    <section class="py-24 max-w-7xl mx-auto px-6 border-b border-white/5" id="colors">
+        <div class="mb-16">
+            <span class="text-xs font-mono text-acid uppercase tracking-[0.25em] block mb-2">02 / Foundation</span>
+            <h2 class="text-4xl font-display font-bold text-white uppercase tracking-tight">Sistema de Cores</h2>
+            <p class="text-neutral-400 font-light mt-2 max-w-xl">
+                O contraste extremo entre tons de escuro total e o neon de destaque cria uma estética digital sofisticada e de fácil leiturabilidade.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-5 border border-neutral-800 mb-12">
+            <!-- Acid Lime -->
+            <div class="bg-acid p-8 flex flex-col justify-between h-72 text-black">
+                <div>
+                    <span class="text-[10px] font-mono uppercase tracking-widest font-bold block mb-1">Primary / Brand</span>
+                    <span class="font-display font-bold text-2xl">ACID LIME</span>
+                </div>
+                <div class="font-mono text-xs">
+                    <span class="block font-bold">HEX #ccff00</span>
+                    <span class="block">RGB 204, 255, 0</span>
+                    <span class="block">HSL 72, 100%, 50%</span>
+                    <span class="block mt-4 text-[10px] uppercase font-bold tracking-widest">Contrast intent: AAA (on black)</span>
+                </div>
+            </div>
+
+            <!-- Void Black -->
+            <div class="bg-void border-r border-neutral-800 p-8 flex flex-col justify-between h-72 text-white">
+                <div>
+                    <span class="text-[10px] font-mono uppercase tracking-widest text-neutral-400 block mb-1">Base Background</span>
+                    <span class="font-display font-bold text-2xl">VOID BLACK</span>
+                </div>
+                <div class="font-mono text-xs text-neutral-400">
+                    <span class="block">HEX #050505</span>
+                    <span class="block">RGB 5, 5, 5</span>
+                    <span class="block">HSL 0, 0%, 2%</span>
+                </div>
+            </div>
+
+            <!-- Obsidian -->
+            <div class="bg-obsidian border-r border-neutral-800 p-8 flex flex-col justify-between h-72 text-white">
+                <div>
+                    <span class="text-[10px] font-mono uppercase tracking-widest text-neutral-500 block mb-1">Surface Card</span>
+                    <span class="font-display font-bold text-2xl">OBSIDIAN</span>
+                </div>
+                <div class="font-mono text-xs text-neutral-500">
+                    <span class="block">HEX #0a0a0a</span>
+                    <span class="block">RGB 10, 10, 10</span>
+                    <span class="block">HSL 0, 0%, 4%</span>
+                </div>
+            </div>
+
+            <!-- Accent Orange -->
+            <div class="bg-accent p-8 border-r border-neutral-800 flex flex-col justify-between h-72 text-white">
+                <div>
+                    <span class="text-[10px] font-mono uppercase tracking-widest text-neutral-300 block mb-1">Semantic / Accent</span>
+                    <span class="font-display font-bold text-2xl">ACCENT ORANGE</span>
+                </div>
+                <div class="font-mono text-xs text-neutral-300">
+                    <span class="block">HEX #ff3300</span>
+                    <span class="block">RGB 255, 51, 0</span>
+                    <span class="block">HSL 12, 100%, 50%</span>
+                </div>
+            </div>
+
+            <!-- Concrete Light -->
+            <div class="bg-white p-8 flex flex-col justify-between h-72 text-black">
+                <div>
+                    <span class="text-[10px] font-mono uppercase tracking-widest text-neutral-500 block mb-1">Text High Contrast</span>
+                    <span class="font-display font-bold text-2xl">CONCRETE</span>
+                </div>
+                <div class="font-mono text-xs text-neutral-500">
+                    <span class="block font-bold">HEX #ffffff</span>
+                    <span class="block">RGB 255, 255, 255</span>
+                    <span class="block">HSL 0, 0%, 100%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Opacity Variations and Color Matrix -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="border border-neutral-800 bg-neutral-950/40 p-8 space-y-6">
+                <h3 class="font-mono text-xs uppercase tracking-widest text-neutral-500 mb-4">Variações de Opacidade (Acid Lime)</h3>
+                
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-10 bg-acid/10 border border-acid/20 flex items-center justify-center text-acid text-xs font-mono">10%</div>
+                        <span class="text-xs font-mono text-neutral-400">Paineis informativos, fundos secundários. class: bg-acid/10</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-10 bg-acid/20 border border-acid/30 flex items-center justify-center text-acid text-xs font-mono">20%</div>
+                        <span class="text-xs font-mono text-neutral-400">Hover states em cartões translúcidos. class: bg-acid/20</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-10 bg-acid/40 border border-acid/50 flex items-center justify-center text-acid text-xs font-mono">40%</div>
+                        <span class="text-xs font-mono text-neutral-400">Bordas brilhantes e glow overlays. class: bg-acid/40</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-10 bg-acid/80 flex items-center justify-center text-black text-xs font-mono font-bold">80%</div>
+                        <span class="text-xs font-mono text-neutral-400">Elementos primários de interação rápida. class: bg-acid/80</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gradient Participation & Contrast specifications -->
+            <div class="border border-neutral-800 bg-neutral-950/40 p-8 flex flex-col justify-between">
+                <div>
+                    <h3 class="font-mono text-xs uppercase tracking-widest text-neutral-500 mb-6">Regras de Contraste e Uso Contextual</h3>
+                    <div class="grid grid-cols-2 gap-4 text-xs font-mono text-neutral-400">
+                        <div class="space-y-2 border-r border-neutral-800 pr-4">
+                            <span class="block text-white font-bold mb-2">Telas Normais (Acentos)</span>
+                            <p>O Neon Ácido (#ccff00) passa com classificação AA para texto menor e AAA para texto em display grande sobre fundo escuro (#050505).</p>
+                        </div>
+                        <div class="space-y-2 pl-4">
+                            <span class="block text-white font-bold mb-2">Linhas & Grids</span>
+                            <p>Os grids estruturais devem utilizar opacidades muito baixas (2% a 5%) para evitar interferência na legibilidade.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="h-16 bg-gradient-to-r from-void via-acid/20 to-accent/20 border border-neutral-800 flex items-center justify-center mt-6">
+                    <span class="text-[10px] font-mono uppercase tracking-[0.25em] text-white">Gradiente Conexão e Efeito Glow</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: UI COMPONENTS -->
+    <section class="py-24 max-w-7xl mx-auto px-6 border-b border-white/5" id="components">
+        <div class="mb-16">
+            <span class="text-xs font-mono text-acid uppercase tracking-[0.25em] block mb-2">03 / Architecture</span>
+            <h2 class="text-4xl font-display font-bold text-white uppercase tracking-tight">Componentes UI</h2>
+            <p class="text-neutral-400 font-light mt-2 max-w-xl">
+                Especificação completa de componentes modulares, implementados com interatividade via JavaScript e animações CSS.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            
+            <!-- LEFT COLUMN: BUTTONS & INPUTS & BADGES -->
+            <div class="space-y-12">
+                
+                <!-- Buttons Spec -->
+                <div class="border border-neutral-800 bg-neutral-950/40 p-8 rounded-none space-y-6">
+                    <h3 class="font-mono text-xs uppercase tracking-widest text-neutral-500">Buttons Specs</h3>
+                    
+                    <div class="flex flex-wrap gap-4 items-center">
+                        <!-- Primary Solid Acid -->
+                        <button class="px-6 py-3 bg-acid text-black text-xs font-mono font-bold uppercase tracking-wider hover:bg-white hover:text-black transition-colors rounded-none">
+                            Solid Acid
+                        </button>
+                        
+                        <!-- Outline Acid -->
+                        <button class="px-6 py-3 border border-acid text-acid hover:bg-acid hover:text-black text-xs font-mono font-bold uppercase tracking-wider transition-colors rounded-none">
+                            Outline Acid
+                        </button>
+
+                        <!-- Ghost Button -->
+                        <button class="px-6 py-3 text-neutral-500 hover:text-white text-xs font-mono uppercase tracking-wider transition-colors rounded-none">
+                            Ghost Action
+                        </button>
+
+                        <!-- Shimmer Beam Button -->
+                        <button class="group relative z-10 flex items-center justify-center overflow-hidden rounded-full p-[1px] leading-none">
+                            <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0_340deg,#ccff00_360deg)]"></span>
+                            <span class="relative flex items-center rounded-full bg-black pt-3 pr-6 pb-3 pl-6 ring-1 ring-white/10">
+                                <span class="text-xs font-mono font-bold text-white">Shimmer Beam</span>
+                            </span>
+                        </button>
+                    </div>
+
+                    <!-- Progress/Download Button Micro-Interaction -->
+                    <div class="pt-4 border-t border-neutral-900 flex justify-between items-center">
+                        <span class="text-xs font-mono text-neutral-400">Micro-Interação de Download</span>
+                        
+                        <button class="group border border-neutral-800 bg-neutral-900 text-white rounded-none py-3 px-6 text-xs font-mono uppercase tracking-widest flex items-center gap-3 hover:border-neutral-500 relative overflow-hidden transition-all duration-300" id="download-trigger-btn" onclick="triggerSystemDownload()">
+                            <span class="relative z-10" id="download-btn-text">Baixar Recursos</span>
+                            <iconify-icon class="text-sm relative z-10 group-hover:translate-y-1 transition-transform" icon="solar:file-download-linear" id="download-btn-icon"></iconify-icon>
+                            <div class="absolute bottom-0 left-0 h-[2px] bg-acid w-0 transition-all duration-1000" id="download-progress-bar"></div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Inputs Spec -->
+                <div class="border border-neutral-800 bg-neutral-950/40 p-8 rounded-none space-y-6">
+                    <h3 class="font-mono text-xs uppercase tracking-widest text-neutral-500">Inputs & Fields</h3>
+                    
+                    <div class="space-y-4">
+                        <!-- Standard text field -->
+                        <div class="group">
+                            <label class="block text-[10px] font-mono uppercase text-neutral-500 mb-1.5 group-focus-within:text-acid transition-colors">Nome de usuário</label>
+                            <div class="relative">
+                                <input class="w-full bg-neutral-950 border border-neutral-800 focus:border-acid focus:ring-1 focus:ring-acid p-3 pl-10 text-xs text-white outline-none transition-all rounded-none" placeholder="Digite seu username" type="text" />
+                                <iconify-icon class="absolute left-3.5 top-3.5 text-neutral-500 group-focus-within:text-acid" icon="solar:user-linear"></iconify-icon>
+                            </div>
+                        </div>
+
+                        <!-- Search Field with border glow -->
+                        <div class="relative">
+                            <input class="w-full bg-neutral-900 border border-transparent focus:border-acid focus:ring-1 focus:ring-acid p-3 pl-11 text-xs text-white outline-none transition-all rounded-none" placeholder="Pesquisar especificações..." type="text" />
+                            <iconify-icon class="absolute left-4 top-3.5 text-neutral-400" icon="solar:magnifer-linear"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Badges & Tooltips -->
+                <div class="border border-neutral-800 bg-neutral-950/40 p-8 rounded-none space-y-6">
+                    <h3 class="font-mono text-xs uppercase tracking-widest text-neutral-500">Status Badges & Tooltips</h3>
+                    
+                    <div class="flex flex-wrap gap-6 items-center">
+                        <!-- Pulse Badge -->
+                        <span class="inline-flex items-center gap-2 px-3 py-1 border border-acid/20 rounded-full bg-acid/5 text-[10px] font-mono uppercase text-acid relative">
+                            <span class="w-1.5 h-1.5 bg-acid rounded-full relative">
+                                <span class="absolute inset-0 bg-acid rounded-full animate-ping opacity-75"></span>
+                            </span>
+                            Live Spec
+                        </span>
+
+                        <!-- Border Gradient Badge -->
+                        <span class="inline-flex px-3 py-1 text-[10px] font-mono uppercase text-white bg-neutral-900 border border-neutral-800 rounded-none relative">
+                            Sincronizado
+                        </span>
+
+                        <!-- CSS Tooltip Specimen -->
+                        <div class="relative group cursor-help">
+                            <span class="px-3 py-1.5 border border-dashed border-neutral-700 hover:border-white text-xs font-mono text-neutral-400 transition-colors">
+                                Hover para Tooltip
+                            </span>
+                            
+                            <!-- Custom HTML Tooltip Box -->
+                            <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 px-3 py-2 bg-neutral-950 border border-neutral-800 text-[10px] font-mono text-white rounded-none opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-xl">
+                                Parâmetro: `animation-delay: 200ms`
+                                <div class="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-neutral-800"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN: CARDS & MODALS -->
+            <div class="space-y-12">
+                
+                <!-- Cards Specs -->
+                <div class="border border-neutral-800 bg-neutral-950/40 p-8 rounded-none space-y-6">
+                    <h3 class="font-mono text-xs uppercase tracking-widest text-neutral-500">Cards & Glassmorphism</h3>
+
+                    <!-- Glassmorphic panel layout -->
+                    <div class="glass-panel p-6 flex flex-col justify-between h-48 relative overflow-hidden group">
+                        <div class="flex justify-between items-start">
+                            <div class="w-10 h-10 bg-white/5 border border-white/10 flex items-center justify-center text-white text-xl">
+                                <iconify-icon icon="solar:layers-minimalistic-linear"></iconify-icon>
+                            </div>
+                            <span class="text-[10px] font-mono text-neutral-500 uppercase tracking-wider">Backdrop-Blur / 25px</span>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-base font-display font-medium text-white tracking-tight uppercase group-hover:text-acid transition-colors">
+                                Glassmorphism Panel
+                            </h4>
+                            <p class="text-xs text-neutral-400 mt-1 font-light leading-relaxed">
+                                Combina opacidade baixa, desfoque gaussiano de fundo e borda sutil para criar profundidade.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Media Card (Ken Burns effect) -->
+                    <div class="relative overflow-hidden group border border-neutral-800 aspect-[16/9] flex items-end">
+                        <div class="absolute inset-0 bg-[url(https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/6ea6d66c-a7a6-4548-9b3f-680a206078c3_1600w.webp)] bg-cover bg-center transition-transform duration-[8s] ease-out scale-100 group-hover:scale-110 filter grayscale group-hover:grayscale-0 opacity-40 group-hover:opacity-60"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                        
+                        <div class="relative z-10 p-6 space-y-1">
+                            <span class="text-[9px] font-mono uppercase bg-acid text-black font-bold px-2 py-0.5">Media Component</span>
+                            <h4 class="text-lg font-display font-semibold text-white tracking-tight">Efeito Ken Burns e Escala Físicas</h4>
+                            <p class="text-xs text-neutral-300 opacity-0 group-hover:opacity-100 transition-opacity duration-300 leading-relaxed font-light">
+                                Animação de fundo esticando e clareando gradualmente no estado hover.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modals Spec -->
+                <div class="border border-neutral-800 bg-neutral-950/40 p-8 rounded-none space-y-6">
+                    <h3 class="font-mono text-xs uppercase tracking-widest text-neutral-500">Overlay Modals</h3>
+                    
+                    <div class="flex justify-between items-center bg-neutral-900 p-4 border border-neutral-800">
+                        <span class="text-xs font-mono text-neutral-400">Trigger Modal Spec</span>
+                        <button class="px-5 py-2.5 bg-neutral-950 hover:bg-acid hover:text-black border border-neutral-800 transition-colors text-xs font-mono uppercase tracking-widest text-white" onclick="toggleSpecModal(true)">
+                            Abrir Modal
+                        </button>
+                    </div>
+
+                    <!-- Modal Spec Mockup (Show inline) -->
+                    <div class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300" id="spec-modal-container">
+                        <div class="border border-acid/20 bg-neutral-950 max-w-md w-full p-6 space-y-6 transform scale-95 transition-transform duration-300" id="spec-modal-box">
+                            <div class="flex justify-between items-center border-b border-neutral-800 pb-3">
+                                <span class="font-display font-bold text-sm text-white uppercase tracking-wider">Especificação de Overlay</span>
+                                <button class="text-neutral-500 hover:text-white" onclick="toggleSpecModal(false)">
+                                    <iconify-icon class="text-lg" icon="solar:close-square-linear"></iconify-icon>
+                                </button>
+                            </div>
+                            
+                            <p class="text-xs text-neutral-400 leading-relaxed">
+                                Modais utilizam uma transição combinada: o contêiner escuro externo faz transição de <code class="text-acid">opacity-100</code> com <code class="text-acid">backdrop-blur-sm</code>, enquanto o card interno escala de 95% para 100%.
+                            </p>
+
+                            <div class="flex justify-end gap-3 pt-3">
+                                <button class="px-4 py-2 border border-neutral-800 text-[10px] font-mono uppercase text-neutral-400 hover:text-white transition-colors" onclick="toggleSpecModal(false)">
+                                    Fechar
+                                </button>
+                                <button class="px-4 py-2 bg-acid text-black font-bold text-[10px] font-mono uppercase" onclick="toggleSpecModal(false)">
+                                    Confirmar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Geometric Section Dividers Spec -->
+        <div class="mt-16 border border-neutral-800 bg-neutral-950/40 p-8 space-y-8">
+            <h3 class="font-mono text-xs uppercase tracking-widest text-neutral-500">Seções e Dividers de Layout</h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Style 1: Organic Wave -->
+                <div class="border border-neutral-800 bg-neutral-950 p-4">
+                    <span class="text-[10px] font-mono text-neutral-500 uppercase tracking-widest block mb-3">01 / Organic Wave</span>
+                    <div class="h-16 bg-neutral-900 flex items-end">
+                        <svg class="w-full h-8 text-neutral-800" fill="currentColor" preserveAspectRatio="none" viewBox="0 0 100 20">
+                            <path d="M0 15 Q25 5 50 15 T100 15 L100 20 L0 20 Z"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Style 2: Hard Tilt -->
+                <div class="border border-neutral-800 bg-neutral-950 p-4">
+                    <span class="text-[10px] font-mono text-neutral-500 uppercase tracking-widest block mb-3">02 / Hard Tilt</span>
+                    <div class="h-16 bg-neutral-900 flex items-end">
+                        <svg class="w-full h-8 text-neutral-800" fill="currentColor" preserveAspectRatio="none" viewBox="0 0 100 20">
+                            <path d="M0 20 L100 0 L100 20 Z"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Style 3: Digital Steps -->
+                <div class="border border-neutral-800 bg-neutral-950 p-4">
+                    <span class="text-[10px] font-mono text-neutral-500 uppercase tracking-widest block mb-3">03 / Digital Steps</span>
+                    <div class="h-16 bg-neutral-900 flex items-end">
+                        <svg class="w-full h-8 text-neutral-800" fill="currentColor" preserveAspectRatio="none" viewBox="0 0 100 20">
+                            <path d="M0 20 L30 20 L30 10 L60 10 L60 0 L100 0 L100 20 Z"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Style 4: Zig-Zag -->
+                <div class="border border-neutral-800 bg-neutral-950 p-4">
+                    <span class="text-[10px] font-mono text-neutral-500 uppercase tracking-widest block mb-3">04 / Frequency / Zig-Zag</span>
+                    <div class="h-16 bg-neutral-900 flex items-end">
+                        <svg class="w-full h-8 text-neutral-800" fill="currentColor" preserveAspectRatio="none" viewBox="0 0 100 20">
+                            <path d="M0 20 L10 10 L20 20 L30 10 L40 20 L50 10 L60 20 L70 10 L80 20 L90 10 L100 20 Z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: ICONS GRID -->
+    <section class="py-24 max-w-7xl mx-auto px-6 border-b border-white/5" id="icons">
+        <div class="mb-16">
+            <span class="text-xs font-mono text-acid uppercase tracking-[0.25em] block mb-2">04 / Foundation</span>
+            <h2 class="text-4xl font-display font-bold text-white uppercase tracking-tight">Ícones (Grid)</h2>
+            <p class="text-neutral-400 font-light mt-2 max-w-xl">
+                O OZ2 utiliza a coleção de ícones lineares e duotone baseados em SVG Sprites e na tag customizada do Iconify.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-4">
+            <!-- Icon 1 -->
+            <div class="border border-neutral-800 bg-neutral-950/40 p-6 flex flex-col items-center justify-center group hover:border-acid transition-colors cursor-pointer">
+                <iconify-icon class="text-3xl text-neutral-400 group-hover:text-acid group-hover:scale-115 transition-all duration-300" icon="solar:stars-minimalistic-bold-duotone"></iconify-icon>
+                <span class="text-[10px] font-mono text-neutral-500 mt-4 group-hover:text-white transition-colors">stars-minimal</span>
+            </div>
+
+            <!-- Icon 2 -->
+            <div class="border border-neutral-800 bg-neutral-950/40 p-6 flex flex-col items-center justify-center group hover:border-acid transition-colors cursor-pointer">
+                <iconify-icon class="text-3xl text-neutral-400 group-hover:text-acid group-hover:scale-115 transition-all duration-300" icon="solar:database-bold-duotone"></iconify-icon>
+                <span class="text-[10px] font-mono text-neutral-500 mt-4 group-hover:text-white transition-colors">database</span>
+            </div>
+
+            <!-- Icon 3 -->
+            <div class="border border-neutral-800 bg-neutral-950/40 p-6 flex flex-col items-center justify-center group hover:border-acid transition-colors cursor-pointer">
+                <iconify-icon class="text-3xl text-neutral-400 group-hover:text-acid group-hover:scale-115 transition-all duration-300" icon="solar:layers-minimalistic-bold-duotone"></iconify-icon>
+                <span class="text-[10px] font-mono text-neutral-500 mt-4 group-hover:text-white transition-colors">layers-minimal</span>
+            </div>
+
+            <!-- Icon 4 -->
+            <div class="border border-neutral-800 bg-neutral-950/40 p-6 flex flex-col items-center justify-center group hover:border-acid transition-colors cursor-pointer">
+                <iconify-icon class="text-3xl text-neutral-400 group-hover:text-acid group-hover:scale-115 transition-all duration-300" icon="solar:cpu-bold-duotone"></iconify-icon>
+                <span class="text-[10px] font-mono text-neutral-500 mt-4 group-hover:text-white transition-colors">cpu</span>
+            </div>
+
+            <!-- Icon 5 -->
+            <div class="border border-neutral-800 bg-neutral-950/40 p-6 flex flex-col items-center justify-center group hover:border-acid transition-colors cursor-pointer">
+                <iconify-icon class="text-3xl text-neutral-400 group-hover:text-acid group-hover:scale-115 transition-all duration-300" icon="solar:arrow-right-bold-duotone"></iconify-icon>
+                <span class="text-[10px] font-mono text-neutral-500 mt-4 group-hover:text-white transition-colors">arrow-right</span>
+            </div>
+
+            <!-- Icon 6 -->
+            <div class="border border-neutral-800 bg-neutral-950/40 p-6 flex flex-col items-center justify-center group hover:border-acid transition-colors cursor-pointer">
+                <iconify-icon class="text-3xl text-neutral-400 group-hover:text-acid group-hover:scale-115 transition-all duration-300" icon="solar:user-linear"></iconify-icon>
+                <span class="text-[10px] font-mono text-neutral-500 mt-4 group-hover:text-white transition-colors">user</span>
+            </div>
+
+            <!-- Icon 7 -->
+            <div class="border border-neutral-800 bg-neutral-950/40 p-6 flex flex-col items-center justify-center group hover:border-acid transition-colors cursor-pointer">
+                <iconify-icon class="text-3xl text-neutral-400 group-hover:text-acid group-hover:scale-115 transition-all duration-300" icon="solar:magnifer-linear"></iconify-icon>
+                <span class="text-[10px] font-mono text-neutral-500 mt-4 group-hover:text-white transition-colors">magnifer</span>
+            </div>
+
+            <!-- Icon 8 -->
+            <div class="border border-neutral-800 bg-neutral-950/40 p-6 flex flex-col items-center justify-center group hover:border-acid transition-colors cursor-pointer">
+                <iconify-icon class="text-3xl text-neutral-400 group-hover:text-acid group-hover:scale-115 transition-all duration-300" icon="solar:file-download-linear"></iconify-icon>
+                <span class="text-[10px] font-mono text-neutral-500 mt-4 group-hover:text-white transition-colors">file-download</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: ANIMATION ENGINE PLAYGROUND -->
+    <section class="py-24 max-w-7xl mx-auto px-6 border-b border-white/5" id="animations">
+        <div class="mb-16 flex justify-between items-end flex-wrap gap-6">
+            <div>
+                <span class="text-xs font-mono text-acid uppercase tracking-[0.25em] block mb-2">05 / Foundation</span>
+                <h2 class="text-4xl font-display font-bold text-white uppercase tracking-tight">Mecanismo de Animações</h2>
+                <p class="text-neutral-400 font-light mt-2 max-w-xl">
+                    Especificações dos principais keyframes e triggers físicos. Clique em Pause/Play para testar os estados diretamente.
+                </p>
+            </div>
+            
+            <button class="px-6 py-3 border border-acid text-acid hover:bg-acid hover:text-black font-mono text-xs uppercase tracking-widest transition-colors" id="master-anim-toggle" onclick="toggleAllAnimations()">
+                Pausar Todas
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="playground-anim-grid">
+            
+            <!-- Animation Spec 1: Floating -->
+            <div class="border border-neutral-800 bg-neutral-950 p-6 space-y-4 flex flex-col justify-between h-64">
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-[10px] font-mono text-acid uppercase tracking-wider">Float Physics</span>
+                        <button class="text-neutral-500 hover:text-white play-pause-btn" onclick="toggleSingleAnim(this, 'animate-float')">
+                            <iconify-icon icon="solar:pause-bold"></iconify-icon>
+                        </button>
+                    </div>
+                    <h4 class="text-base font-display text-white uppercase">Flutuação Natural</h4>
+                    <p class="text-xs text-neutral-500 mt-1 font-light leading-relaxed">
+                        Translada e escala suavemente o contêiner ao longo de uma curva senoidal de 6 segundos.
+                    </p>
+                </div>
+
+                <div class="flex justify-center py-4">
+                    <div class="w-8 h-8 bg-acid rounded-full animate-float"></div>
+                </div>
+            </div>
+
+            <!-- Animation Spec 2: Morpher -->
+            <div class="border border-neutral-800 bg-neutral-950 p-6 space-y-4 flex flex-col justify-between h-64">
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-[10px] font-mono text-acid uppercase tracking-wider">Morph border-radius</span>
+                        <button class="text-neutral-500 hover:text-white play-pause-btn" onclick="toggleSingleAnim(this, 'animate-morph')">
+                            <iconify-icon icon="solar:pause-bold"></iconify-icon>
+                        </button>
+                    </div>
+                    <h4 class="text-base font-display text-white uppercase">Mutação Orgânica</h4>
+                    <p class="text-xs text-neutral-500 mt-1 font-light leading-relaxed">
+                        Altera os quatro cantos do border-radius de forma assíncrona para simular uma bolha fluida.
+                    </p>
+                </div>
+
+                <div class="flex justify-center py-4">
+                    <div class="w-10 h-10 bg-accent animate-morph"></div>
+                </div>
+            </div>
+
+            <!-- Animation Spec 3: Radar Pulse -->
+            <div class="border border-neutral-800 bg-neutral-950 p-6 space-y-4 flex flex-col justify-between h-64">
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-[10px] font-mono text-acid uppercase tracking-wider">Radar / Ping</span>
+                        <button class="text-neutral-500 hover:text-white play-pause-btn" onclick="toggleSingleAnim(this, 'animate-pulse')">
+                            <iconify-icon icon="solar:pause-bold"></iconify-icon>
+                        </button>
+                    </div>
+                    <h4 class="text-base font-display text-white uppercase">Radar de Varredura</h4>
+                    <p class="text-xs text-neutral-500 mt-1 font-light leading-relaxed">
+                        Cria anéis concêntricos que escalam e desaparecem para indicar status de conexões ativas.
+                    </p>
+                </div>
+
+                <div class="flex justify-center py-4 relative">
+                    <div class="w-3 h-3 bg-acid rounded-full relative">
+                        <span class="absolute inset-0 bg-acid rounded-full animate-ping"></span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-16 bg-neutral-950 text-neutral-600 text-xs font-mono text-center border-t border-neutral-900 space-y-4">
+        <p class="uppercase tracking-[0.25em] text-neutral-400">OZ2 Design System — Formação AI Designer</p>
+        <p>© 2026 Asimov Academy. Todos os direitos reservados. Código licenciado sob os padrões de Motion Physics.</p>
+    </footer>
+
+    <!-- JAVASCRIPT CONTROLLERS -->
+    <script>
+        // Real-time Flashlight effect coordinator
+        function updateFlashlight(e, element) {
+            const rect = element.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            element.style.setProperty('--mouse-x', `${x}px`);
+            element.style.setProperty('--mouse-y', `${y}px`);
+        }
+
+        // Active Scroll Animation Observer
+        document.addEventListener("DOMContentLoaded", () => {
+            const once = true;
+            const animationsObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("animate");
+                        // Trigger immediate inner text reveals
+                        const textContent = entry.target.querySelectorAll('.text-reveal-content');
+                        if (textContent.length > 0) {
+                            entry.target.classList.add("reveal-active");
+                        }
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            // Observe all items
+            document.querySelectorAll('.animate-on-scroll').forEach(el => animationsObserver.observe(el));
+            
+            // Also trigger hero title reveal on load
+            setTimeout(() => {
+                const wrappers = document.querySelectorAll('h1.text-reveal-wrapper');
+                wrappers.forEach(el => el.classList.add('reveal-active'));
+                const singleWrappers = document.querySelectorAll('.text-reveal-wrapper');
+                singleWrappers.forEach(el => el.classList.add('reveal-active'));
+            }, 100);
+
+            // Simple 3D interactive stack movement
+            const stackContainer = document.getElementById('hero-card-stack');
+            if (stackContainer) {
+                document.addEventListener('mousemove', (e) => {
+                    const xAxis = (window.innerWidth / 2 - e.clientX) / 45;
+                    const yAxis = (window.innerHeight / 2 - e.clientY) / 45;
+                    stackContainer.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+                });
+            }
+        });
+
+        // Triggering mock download sequence with progress bar animation
+        function triggerSystemDownload() {
+            const btn = document.getElementById('download-trigger-btn');
+            const text = document.getElementById('download-btn-text');
+            const icon = document.getElementById('download-btn-icon');
+            const progress = document.getElementById('download-progress-bar');
+            
+            if (btn.classList.contains('downloading')) return;
+            
+            btn.classList.add('downloading');
+            text.textContent = "Baixando...";
+            progress.style.width = "100%";
+            
+            setTimeout(() => {
+                text.textContent = "Completo";
+                icon.setAttribute('icon', 'solar:check-circle-linear');
+                progress.style.backgroundColor = '#ccff00';
+                
+                setTimeout(() => {
+                    btn.classList.remove('downloading');
+                    text.textContent = "Baixar Recursos";
+                    icon.setAttribute('icon', 'solar:file-download-linear');
+                    progress.style.width = "0%";
+                    progress.style.backgroundColor = '#ccff00';
+                }, 3000);
+            }, 1500);
+        }
+
+        // Toggle SPEC MODAL
+        function toggleSpecModal(show) {
+            const container = document.getElementById('spec-modal-container');
+            const box = document.getElementById('spec-modal-box');
+            if (show) {
+                container.classList.remove('opacity-0', 'pointer-events-none');
+                container.classList.add('opacity-100');
+                box.classList.remove('scale-95');
+                box.classList.add('scale-100');
+            } else {
+                container.classList.add('opacity-0', 'pointer-events-none');
+                container.classList.remove('opacity-100');
+                box.classList.remove('scale-100');
+                box.classList.add('scale-95');
+            }
+        }
+
+        // Animation Playground controllers
+        let animationsPaused = false;
+        function toggleAllAnimations() {
+            const masterBtn = document.getElementById('master-anim-toggle');
+            const animGrid = document.getElementById('playground-anim-grid');
+            
+            if (!animationsPaused) {
+                animGrid.querySelectorAll('.animate-float, .animate-morph, .animate-ping').forEach(el => {
+                    el.style.animationPlayState = 'paused';
+                });
+                masterBtn.textContent = "Retomar Todas";
+                animationsPaused = true;
+            } else {
+                animGrid.querySelectorAll('.animate-float, .animate-morph, .animate-ping').forEach(el => {
+                    el.style.animationPlayState = 'running';
+                });
+                masterBtn.textContent = "Pausar Todas";
+                animationsPaused = false;
+            }
+        }
+
+        function toggleSingleAnim(button, animationClass) {
+            const card = button.closest('.border');
+            const element = card.querySelector(`.${animationClass}`) || card.querySelector('.animate-ping') || card.querySelector('.animate-morph') || card.querySelector('.animate-float');
+            const icon = button.querySelector('iconify-icon');
+            
+            if (element) {
+                if (element.style.animationPlayState === 'paused') {
+                    element.style.animationPlayState = 'running';
+                    icon.setAttribute('icon', 'solar:pause-bold');
+                } else {
+                    element.style.animationPlayState = 'paused';
+                    icon.setAttribute('icon', 'solar:play-bold');
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>

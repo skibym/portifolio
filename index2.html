@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Portfólio — Gerente de UX</title>
+
+<!-- Local assets (mesmos do oz2design_system) -->
+<link href="templates/animations-gemini/assets/css2_d532a689d235.css" rel="stylesheet"/>
+<link href="templates/animations-gemini/assets/css2_8e191ef32247.css" rel="stylesheet"/>
+<link href="templates/animations-gemini/assets/css2_86e10c4bcbd4.css" rel="stylesheet"/>
+<link href="templates/animations-gemini/assets/css2_a7b22b336fe1.css" rel="stylesheet"/>
+<link href="templates/animations-gemini/assets/css2_62759cd015bd.css" rel="stylesheet"/>
+<link href="templates/animations-gemini2/assets/css2_604c95cc5779.css" rel="stylesheet"/>
+
+<script src="templates/animations-gemini/assets/resource_3fa48481346f.js"></script>
+<script src="templates/animations-gemini/assets/iconify-icon_e19829e7f0e8.js"></script>
+
+<!-- GSAP ecosystem -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/SplitText.min.js"></script>
+
+<!-- Lenis smooth scroll -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Inter', 'sans-serif'],
+        mono: ['JetBrains Mono', 'Space Mono', 'monospace'],
+        display: ['Space Grotesk', 'Bricolage Grotesque', 'sans-serif'],
+      },
+      colors: {
+        void: '#050505',
+        obsidian: '#0a0a0a',
+        acid: '#ccff00',
+        accent: '#ff3300',
+        concrete: '#e5e5e5',
+        panel: '#121212',
+      },
+    }
+  }
+};
+</script>
+
+<style>
+/* ─── TOKENS ─────────────────────────────────── */
+:root {
+  --bg-deep:   #050505;
+  --acid:      #ccff00;
+  --accent:    #ff3300;
+  --ease-out:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-el:   cubic-bezier(0.34, 1.56, 0.64, 1);
+  --mouse-x:   50%;
+  --mouse-y:   50%;
+}
+
+/* ─── BASE ───────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-deep);
+  color: #e5e5e5;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ─── NOISE GRAIN (oz2 pattern) ───────────────── */
+.noise-grain {
+  position: fixed; inset: 0;
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ─── CUSTOM CURSOR ───────────────────────────── */
+.cursor-dot {
+  position: fixed;
+  width: 6px; height: 6px;
+  background: var(--acid);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  transition: transform 0.08s var(--ease-out), width 0.3s, height 0.3s, background 0.3s;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1px solid rgba(204,255,0,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.18s var(--ease-out), width 0.3s var(--ease-out), height 0.3s var(--ease-out), border-color 0.3s;
+}
+body:has(a:hover) .cursor-ring,
+body:has(button:hover) .cursor-ring {
+  width: 56px; height: 56px;
+  border-color: var(--acid);
+}
+
+/* ─── GLASS PANEL (oz2 pattern) ──────────────── */
+.glass-panel {
+  background: rgba(10,10,10,0.75);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+/* ─── SHIMMER BUTTON (oz2 pattern) ───────────── */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes shimmer {
+  from { transform: translateX(-100%) skewX(-15deg); }
+  to   { transform: translateX(220%) skewX(-15deg); }
+}
+@keyframes animationIn {
+  0%   { opacity:0; transform:translateY(30px); filter:blur(10px); }
+  100% { opacity:1; transform:translateY(0);    filter:blur(0); }
+}
+@keyframes textSlide {
+  0%   { transform:translateY(110%); opacity:0; }
+  100% { transform:translateY(0);    opacity:1; }
+}
+@keyframes floatY {
+  0%,100% { transform:translateY(0)   rotateX(0)    rotateY(0); }
+  33%      { transform:translateY(-8px) rotateX(1deg)  rotateY(0.5deg); }
+  66%      { transform:translateY(-4px) rotateX(-0.5deg) rotateY(-1deg); }
+}
+@keyframes scanline {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+@keyframes glowPulse {
+  0%,100% { opacity:0.4; transform: scale(1); }
+  50%      { opacity:0.7; transform: scale(1.08); }
+}
+@keyframes lineGrow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes counterUp {
+  from { transform: translateY(100%); opacity:0; }
+  to   { transform: translateY(0);    opacity:1; }
+}
+
+/* ─── HERO LAYOUT ────────────────────────────── */
+.hero {
+  position: relative;
+  width: 100%; height: 100vh;
+  display: grid;
+  grid-template-columns: 55% 45%;
+  overflow: hidden;
+  background: var(--bg-deep);
+}
+
+/* ─── VIDEO SIDE ─────────────────────────────── */
+.video-side {
+  position: relative;
+  overflow: hidden;
+}
+
+.video-wrapper {
+  position: absolute; inset: 0;
+  perspective: 1200px;
+}
+
+.video-tilt-container {
+  width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.12s var(--ease-out);
+  will-change: transform;
+}
+
+video.hero-vid {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transform-origin: center center;
+}
+
+/* Atmospheric overlays on the video side */
+.video-overlay-gradient {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to right,  rgba(5,5,5,0)   0%, rgba(5,5,5,0.55) 100%),
+    linear-gradient(to bottom, rgba(5,5,5,0.35) 0%, rgba(5,5,5,0)   40%, rgba(5,5,5,0.6) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Scanline effect */
+.scanline {
+  position: absolute;
+  left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, rgba(204,255,0,0.08), transparent);
+  animation: scanline 8s linear infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Corner decorators on the video */
+.corner {
+  position: absolute;
+  width: 24px; height: 24px;
+  pointer-events: none;
+  z-index: 4;
+}
+.corner::before, .corner::after {
+  content: '';
+  position: absolute;
+  background: var(--acid);
+}
+.corner::before { width: 100%; height: 1px; top: 0; left: 0; }
+.corner::after  { width: 1px; height: 100%; top: 0; left: 0; }
+.corner.tr { top:20px; right:20px; transform: rotate(90deg); }
+.corner.bl { bottom:20px; left:20px; transform: rotate(270deg); }
+.corner.br { bottom:20px; right:20px; transform: rotate(180deg); }
+.corner.tl { top:20px; left:20px; }
+
+/* video-side numeric label */
+.vid-label {
+  position: absolute;
+  bottom: 28px; left: 28px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  color: rgba(204,255,0,0.6);
+  text-transform: uppercase;
+  z-index: 5;
+  opacity: 0;
+}
+
+/* Glow orb behind video */
+.vid-glow {
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(204,255,0,0.06) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  animation: glowPulse 6s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ─── TEXT SIDE ──────────────────────────────── */
+.text-side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 64px 0 56px;
+  z-index: 10;
+}
+
+/* Floating ambient blob behind text */
+.text-side::before {
+  content: '';
+  position: absolute;
+  top: 20%; right: -10%;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,51,0,0.04) 0%, transparent 70%);
+  pointer-events: none;
+  animation: glowPulse 8s ease-in-out 2s infinite;
+}
+
+/* Eyebrow */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(204,255,0,0.8);
+  opacity: 0;
+}
+.eyebrow-dot {
+  width: 6px; height: 6px;
+  background: var(--acid);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--acid);
+  animation: glowPulse 2s ease-in-out infinite;
+}
+.eyebrow-line {
+  width: 32px; height: 1px;
+  background: var(--acid);
+  transform-origin: left;
+  animation: lineGrow 0.8s var(--ease-out) 0.5s both;
+}
+
+/* Headline */
+.headline {
+  margin-top: 20px;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  opacity: 0;
+}
+.headline-word {
+  display: block;
+  overflow: hidden;
+}
+.headline-word span {
+  display: inline-block;
+}
+.hl-filled {
+  font-family: 'Space Grotesk', 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(52px, 5.5vw, 80px);
+  font-weight: 700;
+  color: #fff;
+}
+.hl-stroke {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(52px, 5.5vw, 80px);
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255,255,255,0.35);
+  letter-spacing: -0.03em;
+}
+.hl-accent {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(52px, 5.5vw, 80px);
+  font-weight: 700;
+  color: var(--acid);
+  text-shadow: 0 0 60px rgba(204,255,0,0.3);
+}
+.hl-light {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(52px, 5.5vw, 80px);
+  font-weight: 300;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: -0.02em;
+}
+
+/* Divider line */
+.divider-line {
+  height: 1px;
+  background: linear-gradient(to right, rgba(255,255,255,0.08), transparent);
+  margin: 28px 0;
+  opacity: 0;
+}
+
+/* Sub */
+.subhead {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: rgba(229,229,229,0.55);
+  max-width: 380px;
+  opacity: 0;
+}
+.subhead strong {
+  color: rgba(229,229,229,0.9);
+  font-weight: 500;
+}
+
+/* CTAs */
+.cta-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 36px;
+  flex-wrap: wrap;
+  opacity: 0;
+}
+
+.btn-primary-beam {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px;
+  border-radius: 9999px;
+  overflow: hidden;
+  cursor: none;
+  transition: transform 0.3s var(--ease-el), box-shadow 0.3s;
+}
+.btn-primary-beam:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 12px 40px rgba(204,255,0,0.2);
+}
+.btn-primary-beam .beam-spin {
+  position: absolute; inset: -100%;
+  animation: spin 2.5s linear infinite;
+  background: conic-gradient(from 0deg, transparent 0 340deg, #ccff00 360deg);
+}
+.btn-primary-beam .btn-inner {
+  position: relative;
+  display: flex; align-items: center; gap: 10px;
+  border-radius: 9999px;
+  background: #080808;
+  padding: 14px 28px;
+  ring: 1px solid rgba(255,255,255,0.1);
+  z-index: 1;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  overflow: hidden;
+}
+.btn-primary-beam .btn-inner .shimmer-layer {
+  position: absolute; inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.btn-primary-beam:hover .btn-inner .shimmer-layer::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.18), transparent);
+  transform: skewX(-15deg);
+  animation: shimmer 1.5s infinite;
+}
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 26px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 9999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(229,229,229,0.6);
+  cursor: none;
+  transition: all 0.3s var(--ease-out);
+  text-decoration: none;
+}
+.btn-ghost:hover {
+  border-color: rgba(255,255,255,0.3);
+  color: #fff;
+  background: rgba(255,255,255,0.04);
+  transform: translateY(-1px);
+}
+
+/* Stats row */
+.stats-row {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  opacity: 0;
+}
+.stat-item { display: flex; flex-direction: column; gap: 2px; }
+.stat-number {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 26px; font-weight: 700;
+  color: #fff; letter-spacing: -0.03em;
+  overflow: hidden;
+}
+.stat-number span { display: inline-block; }
+.stat-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(229,229,229,0.3);
+}
+.stat-divider {
+  width: 1px; height: 36px;
+  background: rgba(255,255,255,0.08);
+}
+
+/* ─── FIXED NAV ──────────────────────────────── */
+nav.main-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  padding: 22px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.4s;
+}
+nav.main-nav.scrolled {
+  background: rgba(5,5,5,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  text-decoration: none;
+  cursor: none;
+}
+.nav-logo-mark {
+  width: 32px; height: 32px;
+  background: var(--acid);
+  color: #000;
+  font-size: 11px; font-weight: 900;
+  font-family: 'JetBrains Mono', monospace;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  transition: transform 0.3s var(--ease-el);
+}
+.nav-logo-mark:hover { transform: scale(1.1); }
+.nav-logo-mark::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: #fff;
+  transform: translateY(100%);
+  transition: transform 0.3s var(--ease-out);
+}
+.nav-logo:hover .nav-logo-mark::after { transform: translateY(0); }
+
+/* Right group: links + cta + hamburger */
+.nav-right {
+  display: flex; align-items: center; gap: 28px;
+}
+
+.nav-links {
+  display: flex; align-items: center; gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(229,229,229,0.45);
+  text-decoration: none;
+  cursor: none;
+  transition: color 0.25s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -2px; left: 0; right: 0;
+  height: 1px; background: var(--acid);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s var(--ease-out);
+}
+.nav-links a:hover { color: #fff; }
+.nav-links a:hover::after { transform: scaleX(1); }
+
+.nav-cta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #000;
+  background: var(--acid);
+  padding: 10px 20px;
+  border: none; cursor: none;
+  transition: all 0.3s var(--ease-out);
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.nav-cta:hover {
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(204,255,0,0.25);
+}
+
+/* ─── HAMBURGER BUTTON ───────────────────────── */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 36px; height: 36px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.1);
+  cursor: none;
+  padding: 0;
+  transition: border-color 0.3s;
+  flex-shrink: 0;
+}
+.nav-hamburger:hover { border-color: var(--acid); }
+.nav-hamburger span {
+  display: block;
+  width: 18px; height: 1px;
+  background: #e5e5e5;
+  transition: transform 0.35s var(--ease-out), opacity 0.25s, background 0.3s;
+  transform-origin: center;
+}
+.nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); background: var(--acid); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); background: var(--acid); }
+
+/* ─── MOBILE MENU OVERLAY ────────────────────── */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  background: rgba(5,5,5,0.97);
+  backdrop-filter: blur(32px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease-out);
+}
+.mobile-menu.open {
+  opacity: 1;
+  pointer-events: all;
+}
+.mobile-menu-link {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(36px, 8vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: rgba(255,255,255,0.25);
+  text-decoration: none;
+  cursor: none;
+  transition: color 0.25s;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: color 0.25s, transform 0.5s var(--ease-out), opacity 0.5s var(--ease-out);
+}
+.mobile-menu.open .mobile-menu-link {
+  transform: translateY(0);
+  opacity: 1;
+}
+.mobile-menu.open .mobile-menu-link:nth-child(1) { transition-delay: 0.05s; }
+.mobile-menu.open .mobile-menu-link:nth-child(2) { transition-delay: 0.10s; }
+.mobile-menu.open .mobile-menu-link:nth-child(3) { transition-delay: 0.15s; }
+.mobile-menu.open .mobile-menu-link:nth-child(4) { transition-delay: 0.20s; }
+.mobile-menu-link:hover { color: var(--acid); }
+
+.mobile-menu-cta {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #000;
+  background: var(--acid);
+  padding: 14px 32px;
+  border: none; cursor: none;
+  font-weight: 700;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: background 0.3s, transform 0.5s var(--ease-out) 0.25s, opacity 0.5s var(--ease-out) 0.25s;
+}
+.mobile-menu.open .mobile-menu-cta { transform: translateY(0); opacity: 1; }
+.mobile-menu-cta:hover { background: #fff; }
+
+.mobile-menu-footer {
+  position: absolute;
+  bottom: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.15);
+}
+
+/* ─── SIDE DECORATORS ────────────────────────── */
+.side-number {
+  position: absolute;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.12);
+  user-select: none;
+}
+
+.progress-indicator {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: 20;
+}
+.prog-dot {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  transition: all 0.3s;
+}
+.prog-dot.active {
+  background: var(--acid);
+  box-shadow: 0 0 6px var(--acid);
+  height: 20px;
+  border-radius: 2px;
+}
+
+/* ─── BOTTOM MARQUEE STRIP ───────────────────── */
+.marquee-strip {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 36px;
+  background: rgba(5,5,5,0.8);
+  border-top: 1px solid rgba(255,255,255,0.05);
+  display: flex; align-items: center;
+  overflow: hidden;
+  z-index: 20;
+  backdrop-filter: blur(10px);
+}
+.marquee-track {
+  display: flex;
+  white-space: nowrap;
+  animation: marquee 30s linear infinite;
+}
+.marquee-item {
+  display: inline-flex; align-items: center; gap: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(229,229,229,0.25);
+  padding: 0 32px;
+}
+.marquee-item .dot { color: var(--acid); }
+
+/* ─── HERO DECORATIVE GRID (subtle) ─────────── */
+.hero-grid-overlay {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(204,255,0,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(204,255,0,0.015) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: radial-gradient(ellipse 80% 80% at 30% 50%, black 30%, transparent 80%);
+}
+
+/* ─── RESPONSIVE ─────────────────────────────── */
+@media (max-width: 1024px) {
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: 55vh auto;
+  }
+  .text-side {
+    padding: 40px 32px;
+  }
+  .progress-indicator { display: none; }
+}
+
+@media (max-width: 768px) {
+  .hero { grid-template-rows: 50vh auto; }
+  .text-side { padding: 32px 24px; }
+  .hl-filled, .hl-stroke, .hl-accent, .hl-light {
+    font-size: clamp(38px, 8vw, 56px);
+  }
+  .cta-row { flex-direction: column; align-items: flex-start; }
+  .stats-row { gap: 20px; }
+  nav.main-nav { padding: 18px 24px; }
+  .nav-links { display: none; }
+  .nav-cta  { display: none; }
+  .nav-hamburger { display: flex; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: #1a1a1a; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--acid); }
+</style>
+</head>
+
+<body>
+
+<!-- Noise grain overlay -->
+<div class="noise-grain" aria-hidden="true"></div>
+
+<!-- Custom cursor -->
+<div class="cursor-dot"  id="cursorDot"  aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+<!-- ═══ MOBILE MENU OVERLAY ═══════════════════════════ -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true" role="dialog">
+  <a href="#" class="mobile-menu-link">Trabalhos</a>
+  <a href="#" class="mobile-menu-link">Sobre</a>
+  <a href="#" class="mobile-menu-link">Processo</a>
+  <a href="#" class="mobile-menu-link">Artigos</a>
+  <button class="mobile-menu-cta">Vamos Conversar →</button>
+  <span class="mobile-menu-footer">Oz Novais — Portfólio 2024</span>
+</div>
+
+<!-- ═══ NAVIGATION ════════════════════════════════════ -->
+<nav class="main-nav" id="mainNav" role="navigation" aria-label="Principal">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark" aria-hidden="true">OZ</div>
+    <span>Oz Novais</span>
+  </a>
+
+  <!-- Right group -->
+  <div class="nav-right">
+    <ul class="nav-links" role="list">
+      <li><a href="#">Trabalhos</a></li>
+      <li><a href="#">Sobre</a></li>
+      <li><a href="#">Processo</a></li>
+      <li><a href="#">Artigos</a></li>
+    </ul>
+
+    <button class="nav-cta" aria-label="Entre em contato">
+      Vamos Conversar →
+    </button>
+
+    <!-- Hamburger (mobile only) -->
+    <button class="nav-hamburger" id="navHamburger" aria-label="Abrir menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══ HERO ══════════════════════════════════════════ -->
+<section class="hero" id="hero" aria-label="Seção principal">
+
+  <!-- Subtle grid overlay -->
+  <div class="hero-grid-overlay" aria-hidden="true"></div>
+
+  <!-- ── VIDEO SIDE (left) ───────────────────── -->
+  <div class="video-side" id="videoSide">
+    <!-- Glow orb under video -->
+    <div class="vid-glow" aria-hidden="true"></div>
+
+    <div class="video-wrapper">
+      <div class="video-tilt-container" id="videoTilt">
+        <video
+          class="hero-vid"
+          id="heroVideo"
+          src="Video1.mp4"
+          autoplay loop muted playsinline
+          aria-hidden="true"
+        ></video>
+      </div>
+    </div>
+
+    <!-- Atmospheric gradient overlay -->
+    <div class="video-overlay-gradient" aria-hidden="true"></div>
+
+    <!-- Scanline -->
+    <div class="scanline" aria-hidden="true"></div>
+
+    <!-- Corner decorators -->
+    <div class="corner tl" aria-hidden="true"></div>
+    <div class="corner tr" aria-hidden="true"></div>
+    <div class="corner bl" aria-hidden="true"></div>
+    <div class="corner br" aria-hidden="true"></div>
+
+    <!-- Label -->
+    <div class="vid-label" id="vidLabel" aria-hidden="true">
+      01 / SHOWREEL — 2024
+    </div>
+
+    <!-- Side number -->
+    <div class="side-number" style="left:14px; top:50%; transform:translateY(-50%) rotate(180deg);">
+      Portfólio UX — Premium
+    </div>
+  </div>
+
+  <!-- ── TEXT SIDE (right) ──────────────────── -->
+  <div class="text-side" id="textSide">
+
+    <!-- Eyebrow -->
+    <div class="eyebrow" id="eyebrow">
+      <div class="eyebrow-dot" aria-hidden="true"></div>
+      <div class="eyebrow-line" aria-hidden="true"></div>
+      <span>Gerente de UX &amp; Líder de Design</span>
+    </div>
+
+    <!-- Headline -->
+    <h1 class="headline" id="headline" aria-label="Criando o que realmente importa">
+      <div class="headline-word">
+        <span class="hl-filled" id="hw1">Criando</span>
+      </div>
+      <div class="headline-word">
+        <span class="hl-stroke" id="hw2">o que</span>
+        <span style="display:inline-block; width:0.25em"></span>
+        <span class="hl-light" id="hw3">realmente</span>
+      </div>
+      <div class="headline-word">
+        <span class="hl-accent" id="hw4">importa.</span>
+      </div>
+    </h1>
+
+    <!-- Divider -->
+    <div class="divider-line" id="dividerLine"></div>
+
+    <!-- Sub -->
+    <p class="subhead" id="subhead">
+      Crio <strong>experiências digitais</strong> que equilibram precisão
+      estética com clareza funcional — de sistemas de design a
+      <strong>estratégia de produto</strong>.
+    </p>
+
+    <!-- CTAs -->
+    <div class="cta-row" id="ctaRow">
+      <button class="btn-primary-beam" aria-label="Ver trabalhos selecionados">
+        <span class="beam-spin" aria-hidden="true"></span>
+        <span class="btn-inner">
+          <span class="shimmer-layer" aria-hidden="true"></span>
+          <iconify-icon icon="solar:play-bold-duotone" width="14" aria-hidden="true"></iconify-icon>
+          Trabalhos Selecionados
+        </span>
+      </button>
+
+      <a href="#" class="btn-ghost" aria-label="Baixar currículo">
+        <iconify-icon icon="solar:file-download-linear" width="14" aria-hidden="true"></iconify-icon>
+        Currículo
+      </a>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row" id="statsRow">
+      <div class="stat-item">
+        <div class="stat-number"><span id="s1">08</span><span style="color:var(--acid)">+</span></div>
+        <div class="stat-label">Anos de Experiência</div>
+      </div>
+      <div class="stat-divider" aria-hidden="true"></div>
+      <div class="stat-item">
+        <div class="stat-number"><span id="s2">60</span><span style="color:var(--acid)">+</span></div>
+        <div class="stat-label">Projetos Entregues</div>
+      </div>
+      <div class="stat-divider" aria-hidden="true"></div>
+      <div class="stat-item">
+        <div class="stat-number"><span id="s3">14</span></div>
+        <div class="stat-label">Prêmios e Menções</div>
+      </div>
+    </div>
+
+  </div><!-- /text-side -->
+
+  <!-- Progress indicator dots -->
+  <div class="progress-indicator" aria-hidden="true">
+    <div class="prog-dot active"></div>
+    <div class="prog-dot"></div>
+    <div class="prog-dot"></div>
+    <div class="prog-dot"></div>
+  </div>
+
+  <!-- Bottom marquee strip -->
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+      <!-- 2× for seamless loop -->
+      <span class="marquee-item">Pesquisa UX <span class="dot">✦</span></span>
+      <span class="marquee-item">Sistemas de Design <span class="dot">✦</span></span>
+      <span class="marquee-item">Estratégia de Produto <span class="dot">✦</span></span>
+      <span class="marquee-item">Design em Movimento <span class="dot">✦</span></span>
+      <span class="marquee-item">Design de Interação <span class="dot">✦</span></span>
+      <span class="marquee-item">Liderança em Design <span class="dot">✦</span></span>
+      <span class="marquee-item">Pesquisa UX <span class="dot">✦</span></span>
+      <span class="marquee-item">Sistemas de Design <span class="dot">✦</span></span>
+      <span class="marquee-item">Estratégia de Produto <span class="dot">✦</span></span>
+      <span class="marquee-item">Design em Movimento <span class="dot">✦</span></span>
+      <span class="marquee-item">Design de Interação <span class="dot">✦</span></span>
+      <span class="marquee-item">Liderança em Design <span class="dot">✦</span></span>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══ SCRIPTS ═══════════════════════════════════════ -->
+<script>
+(function () {
+  'use strict';
+
+  // ─── Lenis smooth scroll ──────────────────────
+  const lenis = new Lenis({
+    duration: 1.2,
+    easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smooth: true,
+  });
+  function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+  requestAnimationFrame(raf);
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // ─── Custom cursor ────────────────────────────
+  const dot  = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    gsap.to(dot, { x: mx, y: my, duration: 0.08, ease: 'none' });
+  });
+
+  (function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    gsap.set(ring, { x: rx, y: ry });
+    requestAnimationFrame(animateRing);
+  })();
+
+  // ─── Nav scroll class ─────────────────────────
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+
+  // ─── Mouse parallax on video ──────────────────
+  const videoTilt  = document.getElementById('videoTilt');
+  const heroVideo  = document.getElementById('heroVideo');
+  const hero       = document.getElementById('hero');
+  const textSide   = document.getElementById('textSide');
+
+  let targetRX = 0, targetRY = 0;
+  let currentRX = 0, currentRY = 0;
+  let targetTX = 0, targetTY = 0;
+  let currentTX = 0, currentTY = 0;
+
+  hero.addEventListener('mousemove', e => {
+    const rect = hero.getBoundingClientRect();
+    const nx = (e.clientX - rect.left)  / rect.width  - 0.5; // -0.5..0.5
+    const ny = (e.clientY - rect.top)   / rect.height - 0.5;
+
+    // Video 3D tilt (gentle)
+    targetRX = ny * -6;   // rotate around X axis
+    targetRY = nx *  6;   // rotate around Y axis
+
+    // Video subtle translation (parallax depth)
+    targetTX = nx * 12;
+    targetTY = ny * 8;
+
+    // Text side subtle counter-parallax
+    gsap.to(textSide, {
+      x: nx * -10,
+      y: ny * -6,
+      duration: 1.4,
+      ease: 'power2.out',
+    });
+  });
+
+  hero.addEventListener('mouseleave', () => {
+    targetRX = 0; targetRY = 0;
+    targetTX = 0; targetTY = 0;
+    gsap.to(textSide, { x: 0, y: 0, duration: 1.4, ease: 'power3.out' });
+  });
+
+  (function animateTilt() {
+    currentRX += (targetRX - currentRX) * 0.08;
+    currentRY += (targetRY - currentRY) * 0.08;
+    currentTX += (targetTX - currentTX) * 0.06;
+    currentTY += (targetTY - currentTY) * 0.06;
+
+    videoTilt.style.transform =
+      `perspective(1200px) rotateX(${currentRX}deg) rotateY(${currentRY}deg) translate3d(${currentTX}px, ${currentTY}px, 0)`;
+
+    requestAnimationFrame(animateTilt);
+  })();
+
+  // ─── GSAP entrance animations ─────────────────
+  const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+  // Nav fade in
+  tl.from(nav, { y: -20, opacity: 0, duration: 0.8 }, 0);
+
+  // Video side entrance
+  tl.from('#videoSide', {
+    clipPath: 'inset(0 100% 0 0)',
+    duration: 1.4,
+    ease: 'expo.inOut',
+  }, 0.1);
+
+  tl.to('#vidLabel', {
+    opacity: 1,
+    duration: 0.6,
+    delay: 0.6,
+  }, '<');
+
+  // Eyebrow
+  tl.to('#eyebrow', {
+    opacity: 1,
+    y: 0,
+    duration: 0.7,
+    ease: 'power2.out',
+  }, 0.8);
+
+  // Headline words slide up one by one
+  tl.to('#headline', { opacity: 1, duration: 0 }, 0.9);
+
+  const hwIds = ['#hw1', '#hw2', '#hw3', '#hw4'];
+  hwIds.forEach((id, i) => {
+    tl.from(id, {
+      y: '110%',
+      opacity: 0,
+      duration: 0.9,
+      ease: 'power4.out',
+    }, 1.0 + i * 0.12);
+  });
+
+  // Divider
+  tl.to('#dividerLine', {
+    opacity: 1,
+    scaleX: 1,
+    transformOrigin: 'left',
+    duration: 0.8,
+    ease: 'power2.out',
+  }, 1.5);
+  tl.from('#dividerLine', { scaleX: 0 }, 1.5);
+
+  // Subhead
+  tl.to('#subhead', {
+    opacity: 1,
+    y: 0,
+    duration: 0.8,
+  }, 1.6);
+  tl.from('#subhead', { y: 16 }, 1.6);
+
+  // CTAs
+  tl.to('#ctaRow', { opacity: 1, duration: 0.7 }, 1.85);
+  tl.from('#ctaRow', { y: 20 }, 1.85);
+
+  // Stats
+  tl.to('#statsRow', { opacity: 1, duration: 0.7 }, 2.0);
+  tl.from('#statsRow', { y: 14 }, 2.0);
+
+  // Stat number reveal
+  ['#s1', '#s2', '#s3'].forEach((id, i) => {
+    tl.from(id, {
+      y: '100%',
+      opacity: 0,
+      duration: 0.5,
+      ease: 'back.out(2)',
+    }, 2.1 + i * 0.1);
+  });
+
+  // Corner decorators draw in
+  tl.from('.corner', {
+    opacity: 0,
+    scale: 0,
+    duration: 0.5,
+    stagger: 0.08,
+    ease: 'back.out(2)',
+  }, 1.0);
+
+  // ─── Magnetic buttons ─────────────────────────
+  document.querySelectorAll('.btn-primary-beam, .btn-ghost, .nav-cta').forEach(btn => {
+    btn.addEventListener('mousemove', e => {
+      const r = btn.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width  / 2);
+      const dy = e.clientY - (r.top  + r.height / 2);
+      gsap.to(btn, {
+        x: dx * 0.35,
+        y: dy * 0.35,
+        duration: 0.4,
+        ease: 'power2.out',
+      });
+    });
+    btn.addEventListener('mouseleave', () => {
+      gsap.to(btn, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1, 0.4)' });
+    });
+  });
+
+  // ─── Floating video idle animation ────────────
+  gsap.to(heroVideo, {
+    y: -8,
+    duration: 4,
+    ease: 'sine.inOut',
+    repeat: -1,
+    yoyo: true,
+  });
+
+})();
+</script>
+
+</body>
+</html>
